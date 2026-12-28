@@ -207,21 +207,12 @@ h1 {
 
 .mini-row a {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
+  align-items: center;
+  justify-content: flex-start;
   min-height: 44px;
   text-decoration: none;
   font-size: 17px;
   letter-spacing: -0.02em;
-}
-
-.mini-row a span {
-  margin-top: 2px;
-  color: var(--accent);
-  font-size: 13px;
-  font-weight: 550;
-  letter-spacing: 0;
 }
 
 .mini-check {
@@ -533,8 +524,4 @@ h1 {
 .progress-stats p + p {
   margin-top: 6px;
   color: var(--muted);
-}
-
-.mini-row a {
-  flex-direction: row;
 }
