@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
+import { APPEARANCE_BOOTSTRAP } from "@/lib/appearance";
 import { withBasePath } from "@/lib/base-path";
 import "./globals.css";
 
@@ -42,9 +43,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: APPEARANCE_BOOTSTRAP }} />
         <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         {/* Plain tags (not Next metadata) so the image path stays relative to
             wherever the site is hosted instead of becoming http://localhost:3000. */}
         <meta property="og:title" content="Bible Year" />

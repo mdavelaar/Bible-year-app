@@ -165,6 +165,18 @@ export function entryForDate(entries: PlanEntry[], date: string): PlanEntry | un
   return matches[matches.length - 1];
 }
 
+export function nextEntryAfterToday(
+  entries: PlanEntry[],
+  today: string,
+  todayEntry: PlanEntry | undefined,
+): PlanEntry | undefined {
+  if (todayEntry) {
+    const index = entries.findIndex((entry) => entry.id === todayEntry.id);
+    return index >= 0 ? entries[index + 1] : undefined;
+  }
+  return entries.find((entry) => entry.startDate > today);
+}
+
 export function entryForDatePreferIncomplete(
   entries: PlanEntry[],
   date: string,

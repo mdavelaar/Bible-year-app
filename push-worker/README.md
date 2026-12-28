@@ -52,7 +52,7 @@ The Worker exposes:
 - `POST /unsubscribe` — delete `{ endpoint }`
 - `GET /health`
 
-A cron trigger runs every 15 minutes, converts each subscriber’s chosen time into their timezone (including DST), and sends the synced first unread passages. If a subscription has not synced those passages yet, the Worker falls back to that local date’s 2027 Old Testament and New Testament readings.
+A cron trigger runs every 15 minutes, converts each subscriber’s chosen time into their timezone (including DST), and sends the synced first unread passages. If a subscription has not synced those passages yet, the Worker falls back to that local date’s 2027 Old Testament and New Testament readings. Subscribe writes that do not change the stored record are skipped, and KV failures return a CORS JSON error instead of a Worker crash.
 
 ## 6. Point the GitHub Pages build at the Worker
 

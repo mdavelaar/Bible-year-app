@@ -2,16 +2,18 @@
 
 import { useEffect, useRef } from "react";
 import { DailyReminder } from "@/components/DailyReminder";
-import { DEFAULT_START_DATE } from "@/lib/schedule";
+import type { AppearanceMode } from "@/lib/appearance";
 import type { NextReadingSync, ReminderPrefs } from "@/lib/push";
 
 export function SettingsSheet({
   open,
   startDate,
+  appearance,
   reading,
   onClose,
   onStartDateChange,
-  onResetStartDate,
+  onStartToday,
+  onAppearanceChange,
   onBackup,
   onRestore,
   onClearProgress,
@@ -19,17 +21,18 @@ export function SettingsSheet({
 }: {
   open: boolean;
   startDate: string;
+  appearance: AppearanceMode;
   reading: NextReadingSync;
   onClose: () => void;
   onStartDateChange: (value: string) => void;
-  onResetStartDate: () => void;
+  onStartToday: () => void;
+  onAppearanceChange: (mode: AppearanceMode) => void;
   onBackup: () => void;
   onRestore: (file: File) => void;
   onClearProgress: () => void;
   onPrefsChange: (prefs: ReminderPrefs) => void;
 }) {
   const restoreInput = useRef<HTMLInputElement>(null);
-  const customized = startDate !== DEFAULT_START_DATE;
 
   useEffect(() => {
     if (!open) return;
@@ -65,24 +68,46 @@ export function SettingsSheet({
 
         <section className="settings-block">
           <p className="section-title settings-label">Start Date</p>
-          <label className="settings-date">
-            <span className="sr-only">Plan start date</span>
-            <input
-              type="date"
-              value={startDate}
-              onChange={(event) => {
-                if (event.target.value) onStartDateChange(event.target.value);
-              }}
-            />
-          </label>
+          <div className="settings-date-row">
+            <label className="settings-date">
+              <span className="sr-only">Plan start date</span>
+              <input
+                type="date"
+                value={startDate}
+                onChange={(event) => {
+                  if (event.target.value) onStartDateChange(event.target.value);
+                }}
+              />
+            </label>
+            <button type="button" className="settings-today-btn" onClick={onStartToday}>
+              Start today
+            </button>
+          </div>
           <p className="help reminder-help">
             Readings follow this date, with Saturday and Sunday sharing one weekend reading.
           </p>
-          {customized ? (
-            <button type="button" className="settings-reset" onClick={onResetStartDate}>
-              Reset to January 1, 2027
-            </button>
-          ) : null}
+        </section>
+
+        <section className="settings-block">
+          <p className="section-title settings-label">Appearance</p>
+          <div className="appearance-options" role="group" aria-label="Appearance">
+            {(
+              [
+                ["auto", "Automatic"],
+                ["light", "Light"],
+                ["dark", "Dark"],
+              ] as const
+            ).map(([mode, label]) => (
+              <button
+                key={mode}
+                type="button"
+                aria-pressed={appearance === mode}
+                onClick={() => onAppearanceChange(mode)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         </section>
 
         <DailyReminder reading={reading} onPrefsChange={onPrefsChange} />
@@ -109,7 +134,7 @@ export function SettingsSheet({
 
         <section className="settings-block">
           <button type="button" className="settings-danger" onClick={onClearProgress}>
-            Clear progress
+            Reset reading progress
           </button>
         </section>
       </div>
