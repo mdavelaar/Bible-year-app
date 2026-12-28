@@ -1,7 +1,17 @@
 import { PLAN_BY_ID } from "./plan";
+import {
+  defaultSchedule,
+  sanitizeSchedule,
+  type ScheduleState,
+} from "./schedule";
 
 export type TrackChecks = { ot: boolean; nt: boolean };
 export type Checks = Record<string, TrackChecks>;
+
+export type AppProgress = {
+  checks: Checks;
+  schedule: ScheduleState;
+};
 
 const STORAGE_KEY = "bible-year-2027-progress";
 const DB_NAME = "bible-year";
@@ -9,13 +19,18 @@ const DB_STORE = "progress";
 const DB_RECORD = "checks";
 
 type StoredProgress = {
-  version: 1;
+  version: 1 | 2;
   updatedAt: string;
   checks: Checks;
+  schedule: ScheduleState;
 };
 
 function emptyChecks(): Checks {
   return {};
+}
+
+export function emptyProgress(): AppProgress {
+  return { checks: emptyChecks(), schedule: defaultSchedule() };
 }
 
 export function sanitizeChecks(raw: unknown): Checks {
@@ -35,12 +50,13 @@ export function sanitizeChecks(raw: unknown): Checks {
 function parseStored(raw: string | null): StoredProgress | null {
   if (!raw) return null;
   try {
-    const parsed = JSON.parse(raw) as Partial<StoredProgress>;
+    const parsed = JSON.parse(raw) as Partial<StoredProgress> & { schedule?: unknown };
     if (!parsed || typeof parsed !== "object") return null;
     return {
-      version: 1,
+      version: parsed.schedule ? 2 : 1,
       updatedAt: typeof parsed.updatedAt === "string" ? parsed.updatedAt : "",
       checks: sanitizeChecks(parsed.checks),
+      schedule: parsed.schedule ? sanitizeSchedule(parsed.schedule) : defaultSchedule(),
     };
   } catch {
     return null;
@@ -122,7 +138,7 @@ export async function requestPersistentStorage(): Promise<void> {
   }
 }
 
-export async function loadProgress(): Promise<Checks> {
+export async function loadProgress(): Promise<AppProgress> {
   const local = readLocal();
   let indexed: StoredProgress | null = null;
   try {
@@ -131,7 +147,7 @@ export async function loadProgress(): Promise<Checks> {
     indexed = null;
   }
   const chosen = newer(local, indexed);
-  if (!chosen) return emptyChecks();
+  if (!chosen) return emptyProgress();
   if (!local || local.updatedAt !== chosen.updatedAt) {
     try {
       writeLocal(chosen);
@@ -142,14 +158,15 @@ export async function loadProgress(): Promise<Checks> {
   if (!indexed || indexed.updatedAt !== chosen.updatedAt) {
     await writeIndexed(chosen).catch(() => undefined);
   }
-  return chosen.checks;
+  return { checks: chosen.checks, schedule: chosen.schedule };
 }
 
-export async function saveProgress(checks: Checks): Promise<void> {
+export async function saveProgress(progress: AppProgress): Promise<void> {
   const stored: StoredProgress = {
-    version: 1,
+    version: 2,
     updatedAt: new Date().toISOString(),
-    checks: sanitizeChecks(checks),
+    checks: sanitizeChecks(progress.checks),
+    schedule: sanitizeSchedule(progress.schedule),
   };
   let localOk = false;
   let indexedOk = false;
@@ -170,23 +187,27 @@ export async function saveProgress(checks: Checks): Promise<void> {
   }
 }
 
-export function backupPayload(checks: Checks): string {
+export function backupPayload(progress: AppProgress): string {
   return JSON.stringify(
     {
       app: "bible-year",
-      version: 1,
+      version: 2,
       exportedAt: new Date().toISOString(),
-      checks: sanitizeChecks(checks),
+      checks: sanitizeChecks(progress.checks),
+      schedule: sanitizeSchedule(progress.schedule),
     },
     null,
     2,
   );
 }
 
-export function parseBackup(text: string): Checks {
-  const parsed = JSON.parse(text) as { app?: unknown; checks?: unknown };
+export function parseBackup(text: string): { checks: Checks; schedule: ScheduleState | null } {
+  const parsed = JSON.parse(text) as { app?: unknown; checks?: unknown; schedule?: unknown };
   if (!parsed || typeof parsed !== "object" || parsed.app !== "bible-year") {
     throw new Error("That file is not a Bible Year backup");
   }
-  return sanitizeChecks(parsed.checks);
+  return {
+    checks: sanitizeChecks(parsed.checks),
+    schedule: parsed.schedule ? sanitizeSchedule(parsed.schedule) : null,
+  };
 }

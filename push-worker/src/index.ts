@@ -20,6 +20,8 @@ type StoredSubscription = {
   minute: number;
   timezone: string;
   lastSentDate?: string;
+  nextReading?: string;
+  complete?: boolean;
 };
 
 type SubscribeBody = {
@@ -28,6 +30,8 @@ type SubscribeBody = {
   hour?: unknown;
   minute?: unknown;
   timezone?: unknown;
+  nextReading?: unknown;
+  complete?: unknown;
 };
 
 export interface Env {
@@ -90,12 +94,17 @@ function parseSubscribe(body: SubscribeBody): StoredSubscription | string {
   if (typeof body.timezone !== "string" || !validTimeZone(body.timezone)) {
     return "A valid IANA timezone is required.";
   }
+  const complete = body.complete === true;
+  const nextReading =
+    typeof body.nextReading === "string" ? body.nextReading.trim().slice(0, 180) : undefined;
   return {
     endpoint: body.endpoint,
     keys: { p256dh: body.keys.p256dh, auth: body.keys.auth },
     hour,
     minute,
     timezone: body.timezone,
+    nextReading: complete ? "" : nextReading,
+    complete,
   };
 }
 
@@ -147,6 +156,24 @@ function payloadForDate(localDate: string): string {
   });
 }
 
+function payloadForSubscription(subscription: StoredSubscription, localDate: string): string {
+  if (subscription.complete) {
+    return JSON.stringify({
+      title: "Bible Year",
+      body: "You finished the Bible in a Year.",
+      url: "./?view=today",
+    });
+  }
+  if (typeof subscription.nextReading === "string" && subscription.nextReading) {
+    return JSON.stringify({
+      title: "Bible Year",
+      body: subscription.nextReading,
+      url: "./?view=today",
+    });
+  }
+  return payloadForDate(localDate);
+}
+
 function vapidFromEnv(env: Env): VapidKeys | null {
   if (!env.VAPID_PUBLIC_KEY || !env.VAPID_PRIVATE_KEY || !env.VAPID_SUBJECT) return null;
   return {
@@ -187,7 +214,7 @@ async function sendDueReminders(env: Env): Promise<void> {
     if (!due) continue;
 
     try {
-      const response = await sendWebPush(item.value, payloadForDate(localDate), vapid);
+      const response = await sendWebPush(item.value, payloadForSubscription(item.value, localDate), vapid);
       if (response.status === 404 || response.status === 410) {
         await env.SUBSCRIPTIONS.delete(item.key);
         continue;
@@ -228,14 +255,27 @@ export default {
       const key = await subscriptionKey(parsed.endpoint);
       const existingRaw = await env.SUBSCRIPTIONS.get(key);
       let lastSentDate: string | undefined;
+      let previous: StoredSubscription | undefined;
       if (existingRaw) {
         try {
-          lastSentDate = (JSON.parse(existingRaw) as StoredSubscription).lastSentDate;
+          previous = JSON.parse(existingRaw) as StoredSubscription;
+          lastSentDate = previous.lastSentDate;
         } catch {
           lastSentDate = undefined;
         }
       }
-      await env.SUBSCRIPTIONS.put(key, JSON.stringify({ ...parsed, lastSentDate }));
+      const nextReading =
+        parsed.nextReading !== undefined ? parsed.nextReading : previous?.nextReading;
+      const complete = parsed.complete === true || (parsed.nextReading === undefined && previous?.complete === true);
+      await env.SUBSCRIPTIONS.put(
+        key,
+        JSON.stringify({
+          ...parsed,
+          lastSentDate,
+          nextReading: complete ? "" : nextReading,
+          complete: Boolean(complete),
+        }),
+      );
       return json({ ok: true });
     }
 

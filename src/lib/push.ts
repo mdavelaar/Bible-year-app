@@ -1,10 +1,16 @@
 export const REMINDER_STORAGE_KEY = "bible-year-reminder";
+export const REMINDER_SYNC_KEY = "bible-year-reminder-sync";
 
 export type ReminderPrefs = {
   enabled: boolean;
   hour: number;
   minute: number;
   timezone: string;
+};
+
+export type NextReadingSync = {
+  nextReading: string;
+  complete: boolean;
 };
 
 export function pushWorkerUrl(): string {
@@ -48,10 +54,7 @@ export function loadReminderPrefs(): ReminderPrefs {
       enabled: Boolean(parsed.enabled),
       hour: Number.isInteger(hour) && hour >= 0 && hour <= 23 ? hour : 7,
       minute: Number.isInteger(minute) && minute >= 0 && minute <= 59 ? minute : 0,
-      timezone:
-        typeof parsed.timezone === "string" && parsed.timezone
-          ? parsed.timezone
-          : fallback.timezone,
+      timezone: detectedTimeZone(),
     };
   } catch {
     return fallback;
@@ -119,7 +122,10 @@ export async function currentPushSubscription(): Promise<PushSubscription | null
   return registration.pushManager.getSubscription();
 }
 
-export async function subscribeToPush(prefs: ReminderPrefs): Promise<void> {
+export async function subscribeToPush(
+  prefs: ReminderPrefs,
+  reading?: NextReadingSync,
+): Promise<void> {
   if (!pushConfigured()) {
     throw new Error("Daily reminder setup is pending.");
   }
@@ -156,12 +162,79 @@ export async function subscribeToPush(prefs: ReminderPrefs): Promise<void> {
       keys: { p256dh: json.keys.p256dh, auth: json.keys.auth },
       hour: prefs.hour,
       minute: prefs.minute,
-      timezone: prefs.timezone,
+      timezone: detectedTimeZone(),
+      nextReading: reading?.complete ? "" : reading?.nextReading,
+      complete: Boolean(reading?.complete),
     }),
   });
 
   if (!response.ok) {
     throw new Error("The reminder could not be saved.");
+  }
+}
+
+function markSyncPending(pending: boolean): void {
+  try {
+    if (pending) localStorage.setItem(REMINDER_SYNC_KEY, "pending");
+    else localStorage.removeItem(REMINDER_SYNC_KEY);
+  } catch {
+    // Ignore storage failures; the next open can still try again.
+  }
+}
+
+export function reminderSyncPending(): boolean {
+  try {
+    return localStorage.getItem(REMINDER_SYNC_KEY) === "pending";
+  } catch {
+    return false;
+  }
+}
+
+export async function syncPushSubscription(
+  prefs: ReminderPrefs,
+  reading: NextReadingSync,
+): Promise<void> {
+  if (!prefs.enabled || !pushConfigured()) {
+    markSyncPending(false);
+    return;
+  }
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    markSyncPending(true);
+    return;
+  }
+
+  try {
+    const subscription = await currentPushSubscription();
+    if (!subscription) {
+      markSyncPending(false);
+      return;
+    }
+    const json = subscription.toJSON();
+    if (!json.endpoint || !json.keys?.p256dh || !json.keys?.auth) {
+      markSyncPending(true);
+      return;
+    }
+
+    const response = await fetch(`${pushWorkerUrl()}/subscribe`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        endpoint: json.endpoint,
+        keys: { p256dh: json.keys.p256dh, auth: json.keys.auth },
+        hour: prefs.hour,
+        minute: prefs.minute,
+        timezone: detectedTimeZone(),
+        nextReading: reading.complete ? "" : reading.nextReading,
+        complete: reading.complete,
+      }),
+    });
+    if (!response.ok) {
+      markSyncPending(true);
+      return;
+    }
+    markSyncPending(false);
+  } catch {
+    markSyncPending(true);
   }
 }
 

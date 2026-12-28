@@ -1,6 +1,6 @@
 # Bible Year daily reminder Worker
 
-This Cloudflare Worker stores optional morning reminder subscriptions and sends a Web Push notification with that day’s 2027 Tabletalk passages. The static Bible Year site still builds and runs if this Worker is not deployed yet.
+This Cloudflare Worker stores optional morning reminder subscriptions and sends a Web Push notification with the subscriber’s first unread passages. Older subscriptions that have not synced yet still fall back to that day’s 2027 Tabletalk passages. The static Bible Year site still builds and runs if this Worker is not deployed yet.
 
 The Worker uses the free Cloudflare Workers + KV tier.
 
@@ -48,11 +48,11 @@ Wrangler prints a URL like `https://bible-year-push.<your-subdomain>.workers.dev
 
 The Worker exposes:
 
-- `POST /subscribe` — save or update `{ endpoint, keys, hour, minute, timezone }`
+- `POST /subscribe` — save or update `{ endpoint, keys, hour, minute, timezone, nextReading, complete }`
 - `POST /unsubscribe` — delete `{ endpoint }`
 - `GET /health`
 
-A cron trigger runs every 15 minutes, converts each subscriber’s chosen time into their timezone (including DST), and sends that local date’s Old Testament and New Testament passages, or the shared weekend reading.
+A cron trigger runs every 15 minutes, converts each subscriber’s chosen time into their timezone (including DST), and sends the synced first unread passages. If a subscription has not synced those passages yet, the Worker falls back to that local date’s 2027 Old Testament and New Testament readings.
 
 ## 6. Point the GitHub Pages build at the Worker
 
@@ -65,8 +65,8 @@ Add either repository **variables** or **secrets**:
 
 The Pages workflow already reads those optional values. Re-run **Deploy to GitHub Pages** after saving them.
 
-Until they are set, the Year tab shows **Daily reminder setup is pending** and the static build still succeeds.
+Until they are set, Settings shows **Daily reminder setup is pending** and the static build still succeeds.
 
 ## 7. Turn reminders on
 
-On iPhone, open the site in Safari, tap **Share → Add to Home Screen**, then open the Home Screen app. On the **Year** tab, enable **Daily Reminder** and pick a time. The default is 7:00 AM in the device timezone.
+On iPhone, open the site in Safari, tap **Share → Add to Home Screen**, then open the Home Screen app. Open **Settings**, enable **Daily Reminder**, and pick a time. The default is 7:00 AM, and the app follows the device timezone.

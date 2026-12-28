@@ -39,19 +39,26 @@ function weekdayUtc(year: number, month: number, day: number): number {
   return new Date(Date.UTC(year, month - 1, day)).getUTCDay();
 }
 
-function formatEntryLabel(kind: "day" | "weekend", startDate: string, endDate: string): string {
+export function formatEntryLabel(
+  kind: "day" | "weekend",
+  startDate: string,
+  endDate: string,
+  includeYear = false,
+): string {
   const start = new Date(`${startDate}T12:00:00Z`);
   const end = new Date(`${endDate}T12:00:00Z`);
   const month = start.toLocaleString("en-US", { month: "long", timeZone: "UTC" });
+  const year = includeYear ? `, ${start.getUTCFullYear()}` : "";
   if (kind === "day") {
     const weekday = start.toLocaleString("en-US", { weekday: "long", timeZone: "UTC" });
-    return `${weekday}, ${month} ${start.getUTCDate()}`;
+    return `${weekday}, ${month} ${start.getUTCDate()}${year}`;
   }
   const endMonth = end.toLocaleString("en-US", { month: "long", timeZone: "UTC" });
-  if (start.getUTCMonth() === end.getUTCMonth()) {
-    return `Weekend, ${month} ${start.getUTCDate()}–${end.getUTCDate()}`;
+  const endYear = includeYear ? `, ${end.getUTCFullYear()}` : "";
+  if (start.getUTCMonth() === end.getUTCMonth() && start.getUTCFullYear() === end.getUTCFullYear()) {
+    return `Weekend, ${month} ${start.getUTCDate()}–${end.getUTCDate()}${year}`;
   }
-  return `Weekend, ${month} ${start.getUTCDate()}–${endMonth} ${end.getUTCDate()}`;
+  return `Weekend, ${month} ${start.getUTCDate()}${year}–${endMonth} ${end.getUTCDate()}${endYear}`;
 }
 
 export function buildPlan(): { entries: PlanEntry[]; issues: PlanIssue[] } {
