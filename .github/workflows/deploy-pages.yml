@@ -39,8 +39,8 @@ jobs:
         env:
           REPO_NAME: ${{ github.event.repository.name }}
           OWNER: ${{ github.repository_owner }}
-          NEXT_PUBLIC_PUSH_WORKER_URL: ${{ vars.NEXT_PUBLIC_PUSH_WORKER_URL || secrets.NEXT_PUBLIC_PUSH_WORKER_URL }}
-          NEXT_PUBLIC_VAPID_PUBLIC_KEY: ${{ vars.NEXT_PUBLIC_VAPID_PUBLIC_KEY || secrets.NEXT_PUBLIC_VAPID_PUBLIC_KEY }}
+          NEXT_PUBLIC_PUSH_WORKER_URL: ${{ vars.NEXT_PUBLIC_PUSH_WORKER_URL || secrets.NEXT_PUBLIC_PUSH_WORKER_URL || 'https://bible-year-push.mdavelaar.workers.dev' }}
+          NEXT_PUBLIC_VAPID_PUBLIC_KEY: ${{ vars.NEXT_PUBLIC_VAPID_PUBLIC_KEY || secrets.NEXT_PUBLIC_VAPID_PUBLIC_KEY || 'BAK8cdY9HJ8zDpg3OxOgtfJcsLzDM1BSGqRCBc7DwbFy_Ga7QB5cmxq0dT1-YkP7MqKL7IiRfk9BbmW6V_CK1qg' }}
         run: |
           # Project sites are served at https://<owner>.github.io/<repo>/, so the
           # app must know its subpath. A "<owner>.github.io" repo is served at the root.
