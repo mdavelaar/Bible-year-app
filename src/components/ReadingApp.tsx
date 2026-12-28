@@ -685,6 +685,7 @@ function CatchUpSection({
   const timers = useRef<Record<string, number[]>>({});
   const toastTimer = useRef<number | null>(null);
   const seenIncomplete = useRef<Set<string>>(new Set());
+  const dismissed = useRef<Set<string>>(new Set());
 
   function clearEntryTimers(entryId: string) {
     for (const timer of timers.current[entryId] ?? []) window.clearTimeout(timer);
@@ -706,6 +707,7 @@ function CatchUpSection({
       const state = checks[entry.id] ?? emptyChecks();
       const complete = state.ot && state.nt;
       if (!complete) {
+        dismissed.current.delete(entry.id);
         seenIncomplete.current.add(entry.id);
         if (leaving[entry.id]) {
           clearEntryTimers(entry.id);
@@ -717,38 +719,33 @@ function CatchUpSection({
         }
         continue;
       }
+      if (dismissed.current.has(entry.id)) continue;
       if (!seenIncomplete.current.has(entry.id)) continue;
       if (leaving[entry.id] || timers.current[entry.id]) continue;
 
       const reduced = prefersReducedMotion();
       const holdMs = reduced ? 0 : 520;
       const collapseMs = reduced ? 0 : 360;
+      const finishRemoval = () => {
+        dismissed.current.add(entry.id);
+        seenIncomplete.current.delete(entry.id);
+        setLeaving((current) => {
+          const next = { ...current };
+          delete next[entry.id];
+          return next;
+        });
+        clearEntryTimers(entry.id);
+      };
       const holdTimer = window.setTimeout(() => {
         setToast(dayCompleteLabel(entry));
         if (toastTimer.current) window.clearTimeout(toastTimer.current);
         toastTimer.current = window.setTimeout(() => setToast(""), 2000);
         if (reduced) {
-          setLeaving((current) => ({ ...current, [entry.id]: "collapse" }));
-          const removeTimer = window.setTimeout(() => {
-            setLeaving((current) => {
-              const next = { ...current };
-              delete next[entry.id];
-              return next;
-            });
-            clearEntryTimers(entry.id);
-          }, 0);
-          timers.current[entry.id] = [removeTimer];
+          finishRemoval();
           return;
         }
         setLeaving((current) => ({ ...current, [entry.id]: "collapse" }));
-        const removeTimer = window.setTimeout(() => {
-          setLeaving((current) => {
-            const next = { ...current };
-            delete next[entry.id];
-            return next;
-          });
-          clearEntryTimers(entry.id);
-        }, collapseMs);
+        const removeTimer = window.setTimeout(finishRemoval, collapseMs);
         timers.current[entry.id] = [removeTimer];
       }, holdMs);
       timers.current[entry.id] = [holdTimer];
@@ -758,6 +755,7 @@ function CatchUpSection({
 
   const visible = entries.filter((entry) => {
     const state = checks[entry.id] ?? emptyChecks();
+    if (dismissed.current.has(entry.id) && state.ot && state.nt) return false;
     return !state.ot || !state.nt || Boolean(leaving[entry.id]);
   });
 
