@@ -560,8 +560,67 @@ h1 {
   margin-bottom: 8px;
 }
 
-.catch-entry .item-date {
+.catch-entry .item-date,
+.tomorrow-block .item-date {
   margin: 14px 2px 8px;
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.catch-entry-shell {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition: grid-template-rows 350ms ease, opacity 350ms ease, margin 350ms ease;
+}
+
+.catch-entry-shell.leaving {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin: 0;
+}
+
+.catch-entry-inner {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catch-entry-shell,
+  .catch-entry-shell.leaving {
+    transition: none;
+  }
+}
+
+.complete-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(72px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(390px, calc(100% - 32px));
+  padding: 10px 16px;
+  white-space: nowrap;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-elev);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.complete-toast span[aria-hidden="true"] {
+  color: var(--accent);
+}
+
+.reminder-status.pending {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
 }
 
 .settings-date input {

@@ -220,6 +220,10 @@ export function ReadingApp() {
     });
   }, [checks, entries, today]);
 
+  const pastDue = useMemo(() => {
+    return entries.filter((entry) => entry.endDate < today);
+  }, [entries, today]);
+
   function changeView(next: View) {
     setView(next);
     const url = new URL(window.location.href);
@@ -388,6 +392,7 @@ export function ReadingApp() {
           firstEntry={entries[0]}
           checks={checks}
           catchUp={catchUp}
+          pastDue={pastDue}
           showBehind={showBehind}
           showAhead={showAhead}
           behindDays={pace.days}
@@ -487,6 +492,7 @@ function TodayView({
   firstEntry,
   checks,
   catchUp,
+  pastDue,
   showBehind,
   showAhead,
   behindDays,
@@ -505,6 +511,7 @@ function TodayView({
   firstEntry: PlanEntry;
   checks: Checks;
   catchUp: PlanEntry[];
+  pastDue: PlanEntry[];
   showBehind: boolean;
   showAhead: boolean;
   behindDays: number;
@@ -547,8 +554,8 @@ function TodayView({
         </>
       ) : null}
 
-      {catchUp.length > 0 ? (
-        <CatchUpSection entries={catchUp} checks={checks} onToggle={onToggle} />
+      {pastDue.length > 0 ? (
+        <CatchUpSection entries={pastDue} checks={checks} onToggle={onToggle} />
       ) : null}
 
       {afterPlan ? (
@@ -574,6 +581,7 @@ function TodayView({
       {!beforePlan && tomorrowEntry ? (
         <div className="tomorrow-block">
           <p className="section-title">Tomorrow</p>
+          <p className="item-date">{tomorrowEntry.label}</p>
           <EntryReadings entry={tomorrowEntry} checks={checks} onToggle={onToggle} />
         </div>
       ) : null}
@@ -650,6 +658,19 @@ function ReadingCard({
   );
 }
 
+function dayCompleteLabel(entry: PlanEntry): string {
+  const start = new Date(`${entry.startDate}T12:00:00`);
+  return `${start.toLocaleDateString("en-US", { month: "long", day: "numeric" })} complete`;
+}
+
+function prefersReducedMotion(): boolean {
+  try {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch {
+    return false;
+  }
+}
+
 function CatchUpSection({
   entries,
   checks,
@@ -659,15 +680,111 @@ function CatchUpSection({
   checks: Checks;
   onToggle: (entryId: string, track: Track) => void;
 }) {
+  const [leaving, setLeaving] = useState<Record<string, "hold" | "collapse">>({});
+  const [toast, setToast] = useState("");
+  const timers = useRef<Record<string, number[]>>({});
+  const toastTimer = useRef<number | null>(null);
+  const seenIncomplete = useRef<Set<string>>(new Set());
+
+  function clearEntryTimers(entryId: string) {
+    for (const timer of timers.current[entryId] ?? []) window.clearTimeout(timer);
+    delete timers.current[entryId];
+  }
+
+  useEffect(() => {
+    const activeTimers = timers.current;
+    return () => {
+      for (const entryId of Object.keys(activeTimers)) {
+        for (const timer of activeTimers[entryId] ?? []) window.clearTimeout(timer);
+      }
+      if (toastTimer.current) window.clearTimeout(toastTimer.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    for (const entry of entries) {
+      const state = checks[entry.id] ?? emptyChecks();
+      const complete = state.ot && state.nt;
+      if (!complete) {
+        seenIncomplete.current.add(entry.id);
+        if (leaving[entry.id]) {
+          clearEntryTimers(entry.id);
+          setLeaving((current) => {
+            const next = { ...current };
+            delete next[entry.id];
+            return next;
+          });
+        }
+        continue;
+      }
+      if (!seenIncomplete.current.has(entry.id)) continue;
+      if (leaving[entry.id] || timers.current[entry.id]) continue;
+
+      const reduced = prefersReducedMotion();
+      const holdMs = reduced ? 0 : 520;
+      const collapseMs = reduced ? 0 : 360;
+      const holdTimer = window.setTimeout(() => {
+        setToast(dayCompleteLabel(entry));
+        if (toastTimer.current) window.clearTimeout(toastTimer.current);
+        toastTimer.current = window.setTimeout(() => setToast(""), 2000);
+        if (reduced) {
+          setLeaving((current) => ({ ...current, [entry.id]: "collapse" }));
+          const removeTimer = window.setTimeout(() => {
+            setLeaving((current) => {
+              const next = { ...current };
+              delete next[entry.id];
+              return next;
+            });
+            clearEntryTimers(entry.id);
+          }, 0);
+          timers.current[entry.id] = [removeTimer];
+          return;
+        }
+        setLeaving((current) => ({ ...current, [entry.id]: "collapse" }));
+        const removeTimer = window.setTimeout(() => {
+          setLeaving((current) => {
+            const next = { ...current };
+            delete next[entry.id];
+            return next;
+          });
+          clearEntryTimers(entry.id);
+        }, collapseMs);
+        timers.current[entry.id] = [removeTimer];
+      }, holdMs);
+      timers.current[entry.id] = [holdTimer];
+      setLeaving((current) => ({ ...current, [entry.id]: "hold" }));
+    }
+  }, [checks, entries, leaving]);
+
+  const visible = entries.filter((entry) => {
+    const state = checks[entry.id] ?? emptyChecks();
+    return !state.ot || !state.nt || Boolean(leaving[entry.id]);
+  });
+
+  if (visible.length === 0 && !toast) return null;
+
   return (
     <>
-      <p className="section-title">Catch up</p>
-      {entries.map((entry) => (
-        <div className="catch-entry" key={entry.id}>
-          <p className="item-date">{entry.label}</p>
-          <EntryReadings entry={entry} checks={checks} onToggle={onToggle} />
+      {visible.length > 0 ? <p className="section-title">Catch up</p> : null}
+      {visible.map((entry) => (
+        <div
+          className={`catch-entry-shell${leaving[entry.id] === "collapse" ? " leaving" : ""}`}
+          key={entry.id}
+        >
+          <div className="catch-entry-inner">
+            <div className="catch-entry">
+              <p className="item-date">{entry.label}</p>
+              <EntryReadings entry={entry} checks={checks} onToggle={onToggle} />
+            </div>
+          </div>
         </div>
       ))}
+      {toast ? (
+        <div className="complete-toast" role="status">
+          <span aria-hidden="true">✓</span>
+          {toast}
+        </div>
+      ) : null}
     </>
   );
 }
