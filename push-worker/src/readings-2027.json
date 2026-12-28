@@ -1,0 +1,2195 @@
+{
+  "year": 2027,
+  "readings": {
+    "2027-01-01": {
+      "title": "Friday, January 1",
+      "ot": "Genesis 1–5",
+      "nt": "Matthew 1–2",
+      "kind": "day"
+    },
+    "2027-01-02": {
+      "title": "Weekend, January 2–3",
+      "ot": "Genesis 6–10",
+      "nt": "Matthew 3–4",
+      "kind": "weekend"
+    },
+    "2027-01-03": {
+      "title": "Weekend, January 2–3",
+      "ot": "Genesis 6–10",
+      "nt": "Matthew 3–4",
+      "kind": "weekend"
+    },
+    "2027-01-04": {
+      "title": "Monday, January 4",
+      "ot": "Genesis 11–13",
+      "nt": "Matthew 5",
+      "kind": "day"
+    },
+    "2027-01-05": {
+      "title": "Tuesday, January 5",
+      "ot": "Genesis 14–16",
+      "nt": "Matthew 6",
+      "kind": "day"
+    },
+    "2027-01-06": {
+      "title": "Wednesday, January 6",
+      "ot": "Genesis 17–19",
+      "nt": "Matthew 7",
+      "kind": "day"
+    },
+    "2027-01-07": {
+      "title": "Thursday, January 7",
+      "ot": "Genesis 20–22",
+      "nt": "Matthew 8",
+      "kind": "day"
+    },
+    "2027-01-08": {
+      "title": "Friday, January 8",
+      "ot": "Genesis 23–24",
+      "nt": "Matthew 9",
+      "kind": "day"
+    },
+    "2027-01-09": {
+      "title": "Weekend, January 9–10",
+      "ot": "Genesis 25–29",
+      "nt": "Matthew 10",
+      "kind": "weekend"
+    },
+    "2027-01-10": {
+      "title": "Weekend, January 9–10",
+      "ot": "Genesis 25–29",
+      "nt": "Matthew 10",
+      "kind": "weekend"
+    },
+    "2027-01-11": {
+      "title": "Monday, January 11",
+      "ot": "Genesis 30–31",
+      "nt": "Matthew 11:1–15",
+      "kind": "day"
+    },
+    "2027-01-12": {
+      "title": "Tuesday, January 12",
+      "ot": "Genesis 32–33",
+      "nt": "Matthew 11:16–30",
+      "kind": "day"
+    },
+    "2027-01-13": {
+      "title": "Wednesday, January 13",
+      "ot": "Genesis 34–35",
+      "nt": "Matthew 12",
+      "kind": "day"
+    },
+    "2027-01-14": {
+      "title": "Thursday, January 14",
+      "ot": "Genesis 36–37",
+      "nt": "Matthew 13:1–23",
+      "kind": "day"
+    },
+    "2027-01-15": {
+      "title": "Friday, January 15",
+      "ot": "Genesis 38–40",
+      "nt": "Matthew 13:24–58",
+      "kind": "day"
+    },
+    "2027-01-16": {
+      "title": "Weekend, January 16–17",
+      "ot": "Genesis 41–46",
+      "nt": "Matthew 14:1–21",
+      "kind": "weekend"
+    },
+    "2027-01-17": {
+      "title": "Weekend, January 16–17",
+      "ot": "Genesis 41–46",
+      "nt": "Matthew 14:1–21",
+      "kind": "weekend"
+    },
+    "2027-01-18": {
+      "title": "Monday, January 18",
+      "ot": "Genesis 47",
+      "nt": "Matthew 14:22–36",
+      "kind": "day"
+    },
+    "2027-01-19": {
+      "title": "Tuesday, January 19",
+      "ot": "Genesis 48–49",
+      "nt": "Matthew 15:1–28",
+      "kind": "day"
+    },
+    "2027-01-20": {
+      "title": "Wednesday, January 20",
+      "ot": "Genesis 50–Exodus 1",
+      "nt": "Matthew 15:29–16:4",
+      "kind": "day"
+    },
+    "2027-01-21": {
+      "title": "Thursday, January 21",
+      "ot": "Exodus 2–4",
+      "nt": "Matthew 16:5–28",
+      "kind": "day"
+    },
+    "2027-01-22": {
+      "title": "Friday, January 22",
+      "ot": "Exodus 5–6",
+      "nt": "Matthew 17",
+      "kind": "day"
+    },
+    "2027-01-23": {
+      "title": "Weekend, January 23–24",
+      "ot": "Exodus 7–10",
+      "nt": "Matthew 18:1–20",
+      "kind": "weekend"
+    },
+    "2027-01-24": {
+      "title": "Weekend, January 23–24",
+      "ot": "Exodus 7–10",
+      "nt": "Matthew 18:1–20",
+      "kind": "weekend"
+    },
+    "2027-01-25": {
+      "title": "Monday, January 25",
+      "ot": "Exodus 11–12",
+      "nt": "Matthew 18:21–35",
+      "kind": "day"
+    },
+    "2027-01-26": {
+      "title": "Tuesday, January 26",
+      "ot": "Exodus 13–16",
+      "nt": "Matthew 19:1–15",
+      "kind": "day"
+    },
+    "2027-01-27": {
+      "title": "Wednesday, January 27",
+      "ot": "Exodus 17–19",
+      "nt": "Matthew 19:16–30",
+      "kind": "day"
+    },
+    "2027-01-28": {
+      "title": "Thursday, January 28",
+      "ot": "Exodus 20–22",
+      "nt": "Matthew 20:1–16",
+      "kind": "day"
+    },
+    "2027-01-29": {
+      "title": "Friday, January 29",
+      "ot": "Exodus 23–25",
+      "nt": "Matthew 20:17–34",
+      "kind": "day"
+    },
+    "2027-01-30": {
+      "title": "Weekend, January 30–31",
+      "ot": "Exodus 26–28",
+      "nt": "Matthew 21",
+      "kind": "weekend"
+    },
+    "2027-01-31": {
+      "title": "Weekend, January 30–31",
+      "ot": "Exodus 26–28",
+      "nt": "Matthew 21",
+      "kind": "weekend"
+    },
+    "2027-02-01": {
+      "title": "Monday, February 1",
+      "ot": "Exodus 29–30",
+      "nt": "Matthew 22:1–22",
+      "kind": "day"
+    },
+    "2027-02-02": {
+      "title": "Tuesday, February 2",
+      "ot": "Exodus 31–32",
+      "nt": "Matthew 22:23–46",
+      "kind": "day"
+    },
+    "2027-02-03": {
+      "title": "Wednesday, February 3",
+      "ot": "Exodus 33–34",
+      "nt": "Matthew 23:1–22",
+      "kind": "day"
+    },
+    "2027-02-04": {
+      "title": "Thursday, February 4",
+      "ot": "Exodus 35–36",
+      "nt": "Matthew 23:23–39",
+      "kind": "day"
+    },
+    "2027-02-05": {
+      "title": "Friday, February 5",
+      "ot": "Exodus 37–38",
+      "nt": "Matthew 24:1–35",
+      "kind": "day"
+    },
+    "2027-02-06": {
+      "title": "Weekend, February 6–7",
+      "ot": "Exodus 39–Leviticus 1",
+      "nt": "Matthew 24:36–25:30",
+      "kind": "weekend"
+    },
+    "2027-02-07": {
+      "title": "Weekend, February 6–7",
+      "ot": "Exodus 39–Leviticus 1",
+      "nt": "Matthew 24:36–25:30",
+      "kind": "weekend"
+    },
+    "2027-02-08": {
+      "title": "Monday, February 8",
+      "ot": "Leviticus 2–3",
+      "nt": "Matthew 25:31–46",
+      "kind": "day"
+    },
+    "2027-02-09": {
+      "title": "Tuesday, February 9",
+      "ot": "Leviticus 4–6",
+      "nt": "Matthew 26:1–35",
+      "kind": "day"
+    },
+    "2027-02-10": {
+      "title": "Wednesday, February 10",
+      "ot": "Leviticus 7–9",
+      "nt": "Matthew 26:36–56",
+      "kind": "day"
+    },
+    "2027-02-11": {
+      "title": "Thursday, February 11",
+      "ot": "Leviticus 10–12",
+      "nt": "Matthew 26:57–75",
+      "kind": "day"
+    },
+    "2027-02-12": {
+      "title": "Friday, February 12",
+      "ot": "Leviticus 13–15",
+      "nt": "Matthew 27",
+      "kind": "day"
+    },
+    "2027-02-13": {
+      "title": "Weekend, February 13–14",
+      "ot": "Leviticus 16–18",
+      "nt": "Matthew 28",
+      "kind": "weekend"
+    },
+    "2027-02-14": {
+      "title": "Weekend, February 13–14",
+      "ot": "Leviticus 16–18",
+      "nt": "Matthew 28",
+      "kind": "weekend"
+    },
+    "2027-02-15": {
+      "title": "Monday, February 15",
+      "ot": "Leviticus 19–20",
+      "nt": "Mark 1",
+      "kind": "day"
+    },
+    "2027-02-16": {
+      "title": "Tuesday, February 16",
+      "ot": "Leviticus 21–23",
+      "nt": "Mark 2",
+      "kind": "day"
+    },
+    "2027-02-17": {
+      "title": "Wednesday, February 17",
+      "ot": "Leviticus 24–26",
+      "nt": "Mark 3",
+      "kind": "day"
+    },
+    "2027-02-18": {
+      "title": "Thursday, February 18",
+      "ot": "Leviticus 27–Numbers 1",
+      "nt": "Mark 4",
+      "kind": "day"
+    },
+    "2027-02-19": {
+      "title": "Friday, February 19",
+      "ot": "Numbers 2–3",
+      "nt": "Mark 5:1–20",
+      "kind": "day"
+    },
+    "2027-02-20": {
+      "title": "Weekend, February 20–21",
+      "ot": "Numbers 4–9",
+      "nt": "Mark 5:21–43",
+      "kind": "weekend"
+    },
+    "2027-02-21": {
+      "title": "Weekend, February 20–21",
+      "ot": "Numbers 4–9",
+      "nt": "Mark 5:21–43",
+      "kind": "weekend"
+    },
+    "2027-02-22": {
+      "title": "Monday, February 22",
+      "ot": "Numbers 10–12",
+      "nt": "Mark 6:1–29",
+      "kind": "day"
+    },
+    "2027-02-23": {
+      "title": "Tuesday, February 23",
+      "ot": "Numbers 13–15",
+      "nt": "Mark 6:30–56",
+      "kind": "day"
+    },
+    "2027-02-24": {
+      "title": "Wednesday, February 24",
+      "ot": "Numbers 16–18",
+      "nt": "Mark 7:1–13",
+      "kind": "day"
+    },
+    "2027-02-25": {
+      "title": "Thursday, February 25",
+      "ot": "Numbers 19–21",
+      "nt": "Mark 7:14–37",
+      "kind": "day"
+    },
+    "2027-02-26": {
+      "title": "Friday, February 26",
+      "ot": "Numbers 22–24",
+      "nt": "Mark 8:1–21",
+      "kind": "day"
+    },
+    "2027-02-27": {
+      "title": "Weekend, February 27–28",
+      "ot": "Numbers 25–28",
+      "nt": "Mark 8:22–9:50",
+      "kind": "weekend"
+    },
+    "2027-02-28": {
+      "title": "Weekend, February 27–28",
+      "ot": "Numbers 25–28",
+      "nt": "Mark 8:22–9:50",
+      "kind": "weekend"
+    },
+    "2027-03-01": {
+      "title": "Monday, March 1",
+      "ot": "Numbers 29–31",
+      "nt": "Mark 10:1–34",
+      "kind": "day"
+    },
+    "2027-03-02": {
+      "title": "Tuesday, March 2",
+      "ot": "Numbers 32–34",
+      "nt": "Mark 10:35–52",
+      "kind": "day"
+    },
+    "2027-03-03": {
+      "title": "Wednesday, March 3",
+      "ot": "Numbers 35–36",
+      "nt": "Mark 11:1–14",
+      "kind": "day"
+    },
+    "2027-03-04": {
+      "title": "Thursday, March 4",
+      "ot": "Deuteronomy 1–3",
+      "nt": "Mark 11:15–33",
+      "kind": "day"
+    },
+    "2027-03-05": {
+      "title": "Friday, March 5",
+      "ot": "Deuteronomy 4–5",
+      "nt": "Mark 12:1–27",
+      "kind": "day"
+    },
+    "2027-03-06": {
+      "title": "Weekend, March 6–7",
+      "ot": "Deuteronomy 6–11",
+      "nt": "Mark 12:28–13:31",
+      "kind": "weekend"
+    },
+    "2027-03-07": {
+      "title": "Weekend, March 6–7",
+      "ot": "Deuteronomy 6–11",
+      "nt": "Mark 12:28–13:31",
+      "kind": "weekend"
+    },
+    "2027-03-08": {
+      "title": "Monday, March 8",
+      "ot": "Deuteronomy 12–13",
+      "nt": "Mark 13:32–14:9",
+      "kind": "day"
+    },
+    "2027-03-09": {
+      "title": "Tuesday, March 9",
+      "ot": "Deuteronomy 14–16",
+      "nt": "Mark 14:10–31",
+      "kind": "day"
+    },
+    "2027-03-10": {
+      "title": "Wednesday, March 10",
+      "ot": "Deuteronomy 17–19",
+      "nt": "Mark 14:32–52",
+      "kind": "day"
+    },
+    "2027-03-11": {
+      "title": "Thursday, March 11",
+      "ot": "Deuteronomy 20–22",
+      "nt": "Mark 14:53–72",
+      "kind": "day"
+    },
+    "2027-03-12": {
+      "title": "Friday, March 12",
+      "ot": "Deuteronomy 23–25",
+      "nt": "Mark 15:1–20",
+      "kind": "day"
+    },
+    "2027-03-13": {
+      "title": "Weekend, March 13–14",
+      "ot": "Deuteronomy 26–31",
+      "nt": "Mark 15:21–16:20",
+      "kind": "weekend"
+    },
+    "2027-03-14": {
+      "title": "Weekend, March 13–14",
+      "ot": "Deuteronomy 26–31",
+      "nt": "Mark 15:21–16:20",
+      "kind": "weekend"
+    },
+    "2027-03-15": {
+      "title": "Monday, March 15",
+      "ot": "Deuteronomy 32–33",
+      "nt": "Luke 1:1–38",
+      "kind": "day"
+    },
+    "2027-03-16": {
+      "title": "Tuesday, March 16",
+      "ot": "Deuteronomy 34",
+      "nt": "Luke 1:39–56",
+      "kind": "day"
+    },
+    "2027-03-17": {
+      "title": "Wednesday, March 17",
+      "ot": "Joshua 1–2",
+      "nt": "Luke 1:57–80",
+      "kind": "day"
+    },
+    "2027-03-18": {
+      "title": "Thursday, March 18",
+      "ot": "Joshua 3–4",
+      "nt": "Luke 2:1–21",
+      "kind": "day"
+    },
+    "2027-03-19": {
+      "title": "Friday, March 19",
+      "ot": "Joshua 5–6",
+      "nt": "Luke 2:22–52",
+      "kind": "day"
+    },
+    "2027-03-20": {
+      "title": "Weekend, March 20–21",
+      "ot": "Joshua 7–10",
+      "nt": "Luke 3",
+      "kind": "weekend"
+    },
+    "2027-03-21": {
+      "title": "Weekend, March 20–21",
+      "ot": "Joshua 7–10",
+      "nt": "Luke 3",
+      "kind": "weekend"
+    },
+    "2027-03-22": {
+      "title": "Monday, March 22",
+      "ot": "Joshua 11–12",
+      "nt": "Luke 4:1–41",
+      "kind": "day"
+    },
+    "2027-03-23": {
+      "title": "Tuesday, March 23",
+      "ot": "Joshua 13–14",
+      "nt": "Luke 4:42–5:26",
+      "kind": "day"
+    },
+    "2027-03-24": {
+      "title": "Wednesday, March 24",
+      "ot": "Joshua 15–17",
+      "nt": "Luke 5:27–39",
+      "kind": "day"
+    },
+    "2027-03-25": {
+      "title": "Thursday, March 25",
+      "ot": "Joshua 18–19",
+      "nt": "Luke 6:1–26",
+      "kind": "day"
+    },
+    "2027-03-26": {
+      "title": "Friday, March 26",
+      "ot": "Joshua 20–22",
+      "nt": "Luke 6:27–49",
+      "kind": "day"
+    },
+    "2027-03-27": {
+      "title": "Weekend, March 27–28",
+      "ot": "Joshua 23–Judges 3",
+      "nt": "Luke 7:1–8:3",
+      "kind": "weekend"
+    },
+    "2027-03-28": {
+      "title": "Weekend, March 27–28",
+      "ot": "Joshua 23–Judges 3",
+      "nt": "Luke 7:1–8:3",
+      "kind": "weekend"
+    },
+    "2027-03-29": {
+      "title": "Monday, March 29",
+      "ot": "Judges 4–5",
+      "nt": "Luke 8:4–39",
+      "kind": "day"
+    },
+    "2027-03-30": {
+      "title": "Tuesday, March 30",
+      "ot": "Judges 6–7",
+      "nt": "Luke 8:40–56",
+      "kind": "day"
+    },
+    "2027-03-31": {
+      "title": "Wednesday, March 31",
+      "ot": "Judges 8–10",
+      "nt": "Luke 9:1–27",
+      "kind": "day"
+    },
+    "2027-04-01": {
+      "title": "Thursday, April 1",
+      "ot": "Judges 11–12",
+      "nt": "Luke 9:28–62",
+      "kind": "day"
+    },
+    "2027-04-02": {
+      "title": "Friday, April 2",
+      "ot": "Judges 13–14",
+      "nt": "Luke 10:1–24",
+      "kind": "day"
+    },
+    "2027-04-03": {
+      "title": "Weekend, April 3–4",
+      "ot": "Judges 15–19",
+      "nt": "Luke 10:25–11:36",
+      "kind": "weekend"
+    },
+    "2027-04-04": {
+      "title": "Weekend, April 3–4",
+      "ot": "Judges 15–19",
+      "nt": "Luke 10:25–11:36",
+      "kind": "weekend"
+    },
+    "2027-04-05": {
+      "title": "Monday, April 5",
+      "ot": "Judges 20–21",
+      "nt": "Luke 11:37–12:3",
+      "kind": "day"
+    },
+    "2027-04-06": {
+      "title": "Tuesday, April 6",
+      "ot": "Ruth 1–2",
+      "nt": "Luke 12:4–34",
+      "kind": "day"
+    },
+    "2027-04-07": {
+      "title": "Wednesday, April 7",
+      "ot": "Ruth 3–4",
+      "nt": "Luke 12:35–59",
+      "kind": "day"
+    },
+    "2027-04-08": {
+      "title": "Thursday, April 8",
+      "ot": "1 Samuel 1–2",
+      "nt": "Luke 13:1–21",
+      "kind": "day"
+    },
+    "2027-04-09": {
+      "title": "Friday, April 9",
+      "ot": "1 Samuel 3–6",
+      "nt": "Luke 13:22–35",
+      "kind": "day"
+    },
+    "2027-04-10": {
+      "title": "Weekend, April 10–11",
+      "ot": "1 Samuel 7–12",
+      "nt": "Luke 14:1–24",
+      "kind": "weekend"
+    },
+    "2027-04-11": {
+      "title": "Weekend, April 10–11",
+      "ot": "1 Samuel 7–12",
+      "nt": "Luke 14:1–24",
+      "kind": "weekend"
+    },
+    "2027-04-12": {
+      "title": "Monday, April 12",
+      "ot": "1 Samuel 13–14",
+      "nt": "Luke 14:25–15:10",
+      "kind": "day"
+    },
+    "2027-04-13": {
+      "title": "Tuesday, April 13",
+      "ot": "1 Samuel 15–17",
+      "nt": "Luke 15:11–32",
+      "kind": "day"
+    },
+    "2027-04-14": {
+      "title": "Wednesday, April 14",
+      "ot": "1 Samuel 18–19",
+      "nt": "Luke 16:1–13",
+      "kind": "day"
+    },
+    "2027-04-15": {
+      "title": "Thursday, April 15",
+      "ot": "1 Samuel 20–21",
+      "nt": "Luke 16:14–31",
+      "kind": "day"
+    },
+    "2027-04-16": {
+      "title": "Friday, April 16",
+      "ot": "1 Samuel 22–23",
+      "nt": "Luke 17:1–19",
+      "kind": "day"
+    },
+    "2027-04-17": {
+      "title": "Weekend, April 17–18",
+      "ot": "1 Samuel 24–28",
+      "nt": "Luke 17:20–18:34",
+      "kind": "weekend"
+    },
+    "2027-04-18": {
+      "title": "Weekend, April 17–18",
+      "ot": "1 Samuel 24–28",
+      "nt": "Luke 17:20–18:34",
+      "kind": "weekend"
+    },
+    "2027-04-19": {
+      "title": "Monday, April 19",
+      "ot": "1 Samuel 29–31",
+      "nt": "Luke 18:35–19:10",
+      "kind": "day"
+    },
+    "2027-04-20": {
+      "title": "Tuesday, April 20",
+      "ot": "2 Samuel 1–3",
+      "nt": "Luke 19:11–27",
+      "kind": "day"
+    },
+    "2027-04-21": {
+      "title": "Wednesday, April 21",
+      "ot": "2 Samuel 4–5",
+      "nt": "Luke 19:28–48",
+      "kind": "day"
+    },
+    "2027-04-22": {
+      "title": "Thursday, April 22",
+      "ot": "2 Samuel 6–8",
+      "nt": "Luke 20:1–26",
+      "kind": "day"
+    },
+    "2027-04-23": {
+      "title": "Friday, April 23",
+      "ot": "2 Samuel 9–11",
+      "nt": "Luke 20:27–47",
+      "kind": "day"
+    },
+    "2027-04-24": {
+      "title": "Weekend, April 24–25",
+      "ot": "2 Samuel 12–16",
+      "nt": "Luke 21",
+      "kind": "weekend"
+    },
+    "2027-04-25": {
+      "title": "Weekend, April 24–25",
+      "ot": "2 Samuel 12–16",
+      "nt": "Luke 21",
+      "kind": "weekend"
+    },
+    "2027-04-26": {
+      "title": "Monday, April 26",
+      "ot": "2 Samuel 17–19",
+      "nt": "Luke 22:1–23",
+      "kind": "day"
+    },
+    "2027-04-27": {
+      "title": "Tuesday, April 27",
+      "ot": "2 Samuel 20–22",
+      "nt": "Luke 22:24–38",
+      "kind": "day"
+    },
+    "2027-04-28": {
+      "title": "Wednesday, April 28",
+      "ot": "2 Samuel 23–1 Kings 1",
+      "nt": "Luke 22:39–71",
+      "kind": "day"
+    },
+    "2027-04-29": {
+      "title": "Thursday, April 29",
+      "ot": "1 Kings 2–3",
+      "nt": "Luke 23:1–25",
+      "kind": "day"
+    },
+    "2027-04-30": {
+      "title": "Friday, April 30",
+      "ot": "1 Kings 4–5",
+      "nt": "Luke 23:26–43",
+      "kind": "day"
+    },
+    "2027-05-01": {
+      "title": "Weekend, May 1–2",
+      "ot": "1 Kings 6–10",
+      "nt": "Luke 23:44–24:12",
+      "kind": "weekend"
+    },
+    "2027-05-02": {
+      "title": "Weekend, May 1–2",
+      "ot": "1 Kings 6–10",
+      "nt": "Luke 23:44–24:12",
+      "kind": "weekend"
+    },
+    "2027-05-03": {
+      "title": "Monday, May 3",
+      "ot": "1 Kings 11–12",
+      "nt": "Luke 24:13–35",
+      "kind": "day"
+    },
+    "2027-05-04": {
+      "title": "Tuesday, May 4",
+      "ot": "1 Kings 13–14",
+      "nt": "Luke 24:36–53",
+      "kind": "day"
+    },
+    "2027-05-05": {
+      "title": "Wednesday, May 5",
+      "ot": "1 Kings 15–16",
+      "nt": "John 1",
+      "kind": "day"
+    },
+    "2027-05-06": {
+      "title": "Thursday, May 6",
+      "ot": "1 Kings 17–18",
+      "nt": "John 2",
+      "kind": "day"
+    },
+    "2027-05-07": {
+      "title": "Friday, May 7",
+      "ot": "1 Kings 19–20",
+      "nt": "John 3:1–21",
+      "kind": "day"
+    },
+    "2027-05-08": {
+      "title": "Weekend, May 8–9",
+      "ot": "1 Kings 21–2 Kings 4",
+      "nt": "John 3:22–4:42",
+      "kind": "weekend"
+    },
+    "2027-05-09": {
+      "title": "Weekend, May 8–9",
+      "ot": "1 Kings 21–2 Kings 4",
+      "nt": "John 3:22–4:42",
+      "kind": "weekend"
+    },
+    "2027-05-10": {
+      "title": "Monday, May 10",
+      "ot": "2 Kings 5–6",
+      "nt": "John 4:43–54",
+      "kind": "day"
+    },
+    "2027-05-11": {
+      "title": "Tuesday, May 11",
+      "ot": "2 Kings 7–9",
+      "nt": "John 5:1–29",
+      "kind": "day"
+    },
+    "2027-05-12": {
+      "title": "Wednesday, May 12",
+      "ot": "2 Kings 10–11",
+      "nt": "John 5:30–47",
+      "kind": "day"
+    },
+    "2027-05-13": {
+      "title": "Thursday, May 13",
+      "ot": "2 Kings 12–14",
+      "nt": "John 6:1–21",
+      "kind": "day"
+    },
+    "2027-05-14": {
+      "title": "Friday, May 14",
+      "ot": "2 Kings 15–17",
+      "nt": "John 6:22–59",
+      "kind": "day"
+    },
+    "2027-05-15": {
+      "title": "Weekend, May 15–16",
+      "ot": "2 Kings 18–22",
+      "nt": "John 6:60–7:36",
+      "kind": "weekend"
+    },
+    "2027-05-16": {
+      "title": "Weekend, May 15–16",
+      "ot": "2 Kings 18–22",
+      "nt": "John 6:60–7:36",
+      "kind": "weekend"
+    },
+    "2027-05-17": {
+      "title": "Monday, May 17",
+      "ot": "2 Kings 23–24",
+      "nt": "John 7:37–52",
+      "kind": "day"
+    },
+    "2027-05-18": {
+      "title": "Tuesday, May 18",
+      "ot": "2 Kings 25–1 Chronicles 2",
+      "nt": "John 7:53–8:11",
+      "kind": "day"
+    },
+    "2027-05-19": {
+      "title": "Wednesday, May 19",
+      "ot": "1 Chronicles 3–5",
+      "nt": "John 8:12–38",
+      "kind": "day"
+    },
+    "2027-05-20": {
+      "title": "Thursday, May 20",
+      "ot": "1 Chronicles 6–7",
+      "nt": "John 8:39–59",
+      "kind": "day"
+    },
+    "2027-05-21": {
+      "title": "Friday, May 21",
+      "ot": "1 Chronicles 8–10",
+      "nt": "John 9:1–23",
+      "kind": "day"
+    },
+    "2027-05-22": {
+      "title": "Weekend, May 22–23",
+      "ot": "1 Chronicles 11–14",
+      "nt": "John 9:24–10:21",
+      "kind": "weekend"
+    },
+    "2027-05-23": {
+      "title": "Weekend, May 22–23",
+      "ot": "1 Chronicles 11–14",
+      "nt": "John 9:24–10:21",
+      "kind": "weekend"
+    },
+    "2027-05-24": {
+      "title": "Monday, May 24",
+      "ot": "1 Chronicles 15–17",
+      "nt": "John 10:22–42",
+      "kind": "day"
+    },
+    "2027-05-25": {
+      "title": "Tuesday, May 25",
+      "ot": "1 Chronicles 18–20",
+      "nt": "John 11:1–27",
+      "kind": "day"
+    },
+    "2027-05-26": {
+      "title": "Wednesday, May 26",
+      "ot": "1 Chronicles 21–23",
+      "nt": "John 11:28–44",
+      "kind": "day"
+    },
+    "2027-05-27": {
+      "title": "Thursday, May 27",
+      "ot": "1 Chronicles 24–26",
+      "nt": "John 11:45–57",
+      "kind": "day"
+    },
+    "2027-05-28": {
+      "title": "Friday, May 28",
+      "ot": "1 Chronicles 27–29",
+      "nt": "John 12:1–19",
+      "kind": "day"
+    },
+    "2027-05-29": {
+      "title": "Weekend, May 29–30",
+      "ot": "2 Chronicles 1–6",
+      "nt": "John 12:20–13:20",
+      "kind": "weekend"
+    },
+    "2027-05-30": {
+      "title": "Weekend, May 29–30",
+      "ot": "2 Chronicles 1–6",
+      "nt": "John 12:20–13:20",
+      "kind": "weekend"
+    },
+    "2027-05-31": {
+      "title": "Monday, May 31",
+      "ot": "2 Chronicles 7–9",
+      "nt": "John 13:21–14:14",
+      "kind": "day"
+    },
+    "2027-06-01": {
+      "title": "Tuesday, June 1",
+      "ot": "2 Chronicles 10–12",
+      "nt": "John 14:15–31",
+      "kind": "day"
+    },
+    "2027-06-02": {
+      "title": "Wednesday, June 2",
+      "ot": "2 Chronicles 13–15",
+      "nt": "John 15:1–17",
+      "kind": "day"
+    },
+    "2027-06-03": {
+      "title": "Thursday, June 3",
+      "ot": "2 Chronicles 16–18",
+      "nt": "John 15:18–16:15",
+      "kind": "day"
+    },
+    "2027-06-04": {
+      "title": "Friday, June 4",
+      "ot": "2 Chronicles 19–22",
+      "nt": "John 16:16–33",
+      "kind": "day"
+    },
+    "2027-06-05": {
+      "title": "Weekend, June 5–6",
+      "ot": "2 Chronicles 23–27",
+      "nt": "John 17",
+      "kind": "weekend"
+    },
+    "2027-06-06": {
+      "title": "Weekend, June 5–6",
+      "ot": "2 Chronicles 23–27",
+      "nt": "John 17",
+      "kind": "weekend"
+    },
+    "2027-06-07": {
+      "title": "Monday, June 7",
+      "ot": "2 Chronicles 28–30",
+      "nt": "John 18",
+      "kind": "day"
+    },
+    "2027-06-08": {
+      "title": "Tuesday, June 8",
+      "ot": "2 Chronicles 31–33",
+      "nt": "John 19:1–16a",
+      "kind": "day"
+    },
+    "2027-06-09": {
+      "title": "Wednesday, June 9",
+      "ot": "2 Chronicles 34–36",
+      "nt": "John 19:16b–42",
+      "kind": "day"
+    },
+    "2027-06-10": {
+      "title": "Thursday, June 10",
+      "ot": "Ezra 1–2",
+      "nt": "John 20",
+      "kind": "day"
+    },
+    "2027-06-11": {
+      "title": "Friday, June 11",
+      "ot": "Ezra 3–5",
+      "nt": "John 21",
+      "kind": "day"
+    },
+    "2027-06-12": {
+      "title": "Weekend, June 12–13",
+      "ot": "Ezra 6–10",
+      "nt": "Acts 1:1–2:13",
+      "kind": "weekend"
+    },
+    "2027-06-13": {
+      "title": "Weekend, June 12–13",
+      "ot": "Ezra 6–10",
+      "nt": "Acts 1:1–2:13",
+      "kind": "weekend"
+    },
+    "2027-06-14": {
+      "title": "Monday, June 14",
+      "ot": "Nehemiah 1–3",
+      "nt": "Acts 2:14–41",
+      "kind": "day"
+    },
+    "2027-06-15": {
+      "title": "Tuesday, June 15",
+      "ot": "Nehemiah 4–5",
+      "nt": "Acts 2:42–3:10",
+      "kind": "day"
+    },
+    "2027-06-16": {
+      "title": "Wednesday, June 16",
+      "ot": "Nehemiah 6–8",
+      "nt": "Acts 3:11–4:22",
+      "kind": "day"
+    },
+    "2027-06-17": {
+      "title": "Thursday, June 17",
+      "ot": "Nehemiah 9–11",
+      "nt": "Acts 4:23–37",
+      "kind": "day"
+    },
+    "2027-06-18": {
+      "title": "Friday, June 18",
+      "ot": "Nehemiah 12–13",
+      "nt": "Acts 5:1–16",
+      "kind": "day"
+    },
+    "2027-06-19": {
+      "title": "Weekend, June 19–20",
+      "ot": "Esther 1–6",
+      "nt": "Acts 5:17–6:7",
+      "kind": "weekend"
+    },
+    "2027-06-20": {
+      "title": "Weekend, June 19–20",
+      "ot": "Esther 1–6",
+      "nt": "Acts 5:17–6:7",
+      "kind": "weekend"
+    },
+    "2027-06-21": {
+      "title": "Monday, June 21",
+      "ot": "Esther 7–9",
+      "nt": "Acts 6:8–7:22",
+      "kind": "day"
+    },
+    "2027-06-22": {
+      "title": "Tuesday, June 22",
+      "ot": "Esther 10–Job 2",
+      "nt": "Acts 7:23–34",
+      "kind": "day"
+    },
+    "2027-06-23": {
+      "title": "Wednesday, June 23",
+      "ot": "Job 3–6",
+      "nt": "Acts 7:35–8:3",
+      "kind": "day"
+    },
+    "2027-06-24": {
+      "title": "Thursday, June 24",
+      "ot": "Job 7–9",
+      "nt": "Acts 8:4–25",
+      "kind": "day"
+    },
+    "2027-06-25": {
+      "title": "Friday, June 25",
+      "ot": "Job 10–12",
+      "nt": "Acts 8:26–40",
+      "kind": "day"
+    },
+    "2027-06-26": {
+      "title": "Weekend, June 26–27",
+      "ot": "Job 13–17",
+      "nt": "Acts 9:1–31",
+      "kind": "weekend"
+    },
+    "2027-06-27": {
+      "title": "Weekend, June 26–27",
+      "ot": "Job 13–17",
+      "nt": "Acts 9:1–31",
+      "kind": "weekend"
+    },
+    "2027-06-28": {
+      "title": "Monday, June 28",
+      "ot": "Job 18–20",
+      "nt": "Acts 9:32–10:8",
+      "kind": "day"
+    },
+    "2027-06-29": {
+      "title": "Tuesday, June 29",
+      "ot": "Job 21–23",
+      "nt": "Acts 10:9–48",
+      "kind": "day"
+    },
+    "2027-06-30": {
+      "title": "Wednesday, June 30",
+      "ot": "Job 24–25",
+      "nt": "Acts 11",
+      "kind": "day"
+    },
+    "2027-07-01": {
+      "title": "Thursday, July 1",
+      "ot": "Job 26–27",
+      "nt": "Acts 12",
+      "kind": "day"
+    },
+    "2027-07-02": {
+      "title": "Friday, July 2",
+      "ot": "Job 28–30",
+      "nt": "Acts 13",
+      "kind": "day"
+    },
+    "2027-07-03": {
+      "title": "Weekend, July 3–4",
+      "ot": "Job 31–36",
+      "nt": "Acts 14",
+      "kind": "weekend"
+    },
+    "2027-07-04": {
+      "title": "Weekend, July 3–4",
+      "ot": "Job 31–36",
+      "nt": "Acts 14",
+      "kind": "weekend"
+    },
+    "2027-07-05": {
+      "title": "Monday, July 5",
+      "ot": "Job 37–38",
+      "nt": "Acts 15",
+      "kind": "day"
+    },
+    "2027-07-06": {
+      "title": "Tuesday, July 6",
+      "ot": "Job 39–40",
+      "nt": "Acts 16:1–15",
+      "kind": "day"
+    },
+    "2027-07-07": {
+      "title": "Wednesday, July 7",
+      "ot": "Job 41–Psalm 1",
+      "nt": "Acts 16:16–40",
+      "kind": "day"
+    },
+    "2027-07-08": {
+      "title": "Thursday, July 8",
+      "ot": "Psalms 2–3",
+      "nt": "Acts 17:1–15",
+      "kind": "day"
+    },
+    "2027-07-09": {
+      "title": "Friday, July 9",
+      "ot": "Psalms 4–6",
+      "nt": "Acts 17:16–34",
+      "kind": "day"
+    },
+    "2027-07-10": {
+      "title": "Weekend, July 10–11",
+      "ot": "Psalms 7–12",
+      "nt": "Acts 18",
+      "kind": "weekend"
+    },
+    "2027-07-11": {
+      "title": "Weekend, July 10–11",
+      "ot": "Psalms 7–12",
+      "nt": "Acts 18",
+      "kind": "weekend"
+    },
+    "2027-07-12": {
+      "title": "Monday, July 12",
+      "ot": "Psalms 13–15",
+      "nt": "Acts 19",
+      "kind": "day"
+    },
+    "2027-07-13": {
+      "title": "Tuesday, July 13",
+      "ot": "Psalms 16–18",
+      "nt": "Acts 20:1–16",
+      "kind": "day"
+    },
+    "2027-07-14": {
+      "title": "Wednesday, July 14",
+      "ot": "Psalms 19–22",
+      "nt": "Acts 20:17–38",
+      "kind": "day"
+    },
+    "2027-07-15": {
+      "title": "Thursday, July 15",
+      "ot": "Psalms 23–24",
+      "nt": "Acts 21:1–16",
+      "kind": "day"
+    },
+    "2027-07-16": {
+      "title": "Friday, July 16",
+      "ot": "Psalms 25–27",
+      "nt": "Acts 21:17–36",
+      "kind": "day"
+    },
+    "2027-07-17": {
+      "title": "Weekend, July 17–18",
+      "ot": "Psalms 28–32",
+      "nt": "Acts 21:37–23:11",
+      "kind": "weekend"
+    },
+    "2027-07-18": {
+      "title": "Weekend, July 17–18",
+      "ot": "Psalms 28–32",
+      "nt": "Acts 21:37–23:11",
+      "kind": "weekend"
+    },
+    "2027-07-19": {
+      "title": "Monday, July 19",
+      "ot": "Psalms 33–35",
+      "nt": "Acts 23:12–35",
+      "kind": "day"
+    },
+    "2027-07-20": {
+      "title": "Tuesday, July 20",
+      "ot": "Psalms 36–38",
+      "nt": "Acts 24",
+      "kind": "day"
+    },
+    "2027-07-21": {
+      "title": "Wednesday, July 21",
+      "ot": "Psalms 39–41",
+      "nt": "Acts 25",
+      "kind": "day"
+    },
+    "2027-07-22": {
+      "title": "Thursday, July 22",
+      "ot": "Psalms 42–43",
+      "nt": "Acts 26",
+      "kind": "day"
+    },
+    "2027-07-23": {
+      "title": "Friday, July 23",
+      "ot": "Psalms 44–46",
+      "nt": "Acts 27:1–26",
+      "kind": "day"
+    },
+    "2027-07-24": {
+      "title": "Weekend, July 24–25",
+      "ot": "Psalms 47–52",
+      "nt": "Acts 27:27–28:10",
+      "kind": "weekend"
+    },
+    "2027-07-25": {
+      "title": "Weekend, July 24–25",
+      "ot": "Psalms 47–52",
+      "nt": "Acts 27:27–28:10",
+      "kind": "weekend"
+    },
+    "2027-07-26": {
+      "title": "Monday, July 26",
+      "ot": "Psalms 53–55",
+      "nt": "Acts 28:11–31",
+      "kind": "day"
+    },
+    "2027-07-27": {
+      "title": "Tuesday, July 27",
+      "ot": "Psalms 56–58",
+      "nt": "Romans 1",
+      "kind": "day"
+    },
+    "2027-07-28": {
+      "title": "Wednesday, July 28",
+      "ot": "Psalms 59–61",
+      "nt": "Romans 2",
+      "kind": "day"
+    },
+    "2027-07-29": {
+      "title": "Thursday, July 29",
+      "ot": "Psalms 62–64",
+      "nt": "Romans 3",
+      "kind": "day"
+    },
+    "2027-07-30": {
+      "title": "Friday, July 30",
+      "ot": "Psalms 65–67",
+      "nt": "Romans 4",
+      "kind": "day"
+    },
+    "2027-07-31": {
+      "title": "Weekend, July 31–August 1",
+      "ot": "Psalms 68–72",
+      "nt": "Romans 5",
+      "kind": "weekend"
+    },
+    "2027-08-01": {
+      "title": "Weekend, July 31–August 1",
+      "ot": "Psalms 68–72",
+      "nt": "Romans 5",
+      "kind": "weekend"
+    },
+    "2027-08-02": {
+      "title": "Monday, August 2",
+      "ot": "Psalms 73–74",
+      "nt": "Romans 6",
+      "kind": "day"
+    },
+    "2027-08-03": {
+      "title": "Tuesday, August 3",
+      "ot": "Psalms 75–76",
+      "nt": "Romans 7",
+      "kind": "day"
+    },
+    "2027-08-04": {
+      "title": "Wednesday, August 4",
+      "ot": "Psalms 77–79",
+      "nt": "Romans 8",
+      "kind": "day"
+    },
+    "2027-08-05": {
+      "title": "Thursday, August 5",
+      "ot": "Psalms 80–84",
+      "nt": "Romans 9:1–10:4",
+      "kind": "day"
+    },
+    "2027-08-06": {
+      "title": "Friday, August 6",
+      "ot": "Psalms 85–87",
+      "nt": "Romans 10:5–21",
+      "kind": "day"
+    },
+    "2027-08-07": {
+      "title": "Weekend, August 7–8",
+      "ot": "Psalms 88–93",
+      "nt": "Romans 11",
+      "kind": "weekend"
+    },
+    "2027-08-08": {
+      "title": "Weekend, August 7–8",
+      "ot": "Psalms 88–93",
+      "nt": "Romans 11",
+      "kind": "weekend"
+    },
+    "2027-08-09": {
+      "title": "Monday, August 9",
+      "ot": "Psalms 94–95",
+      "nt": "Romans 12",
+      "kind": "day"
+    },
+    "2027-08-10": {
+      "title": "Tuesday, August 10",
+      "ot": "Psalms 96–98",
+      "nt": "Romans 13",
+      "kind": "day"
+    },
+    "2027-08-11": {
+      "title": "Wednesday, August 11",
+      "ot": "Psalms 99–101",
+      "nt": "Romans 14",
+      "kind": "day"
+    },
+    "2027-08-12": {
+      "title": "Thursday, August 12",
+      "ot": "Psalms 102–104",
+      "nt": "Romans 15:1–21",
+      "kind": "day"
+    },
+    "2027-08-13": {
+      "title": "Friday, August 13",
+      "ot": "Psalms 105–106",
+      "nt": "Romans 15:22–33",
+      "kind": "day"
+    },
+    "2027-08-14": {
+      "title": "Weekend, August 14–15",
+      "ot": "Psalms 107–110",
+      "nt": "Romans 16–1 Corinthians 1",
+      "kind": "weekend"
+    },
+    "2027-08-15": {
+      "title": "Weekend, August 14–15",
+      "ot": "Psalms 107–110",
+      "nt": "Romans 16–1 Corinthians 1",
+      "kind": "weekend"
+    },
+    "2027-08-16": {
+      "title": "Monday, August 16",
+      "ot": "Psalms 111–112",
+      "nt": "1 Corinthians 2",
+      "kind": "day"
+    },
+    "2027-08-17": {
+      "title": "Tuesday, August 17",
+      "ot": "Psalms 113–115",
+      "nt": "1 Corinthians 3",
+      "kind": "day"
+    },
+    "2027-08-18": {
+      "title": "Wednesday, August 18",
+      "ot": "Psalms 116–119:48",
+      "nt": "1 Corinthians 4",
+      "kind": "day"
+    },
+    "2027-08-19": {
+      "title": "Thursday, August 19",
+      "ot": "Psalm 119:49–104",
+      "nt": "1 Corinthians 5",
+      "kind": "day"
+    },
+    "2027-08-20": {
+      "title": "Friday, August 20",
+      "ot": "Psalm 119:105–176",
+      "nt": "1 Corinthians 6",
+      "kind": "day"
+    },
+    "2027-08-21": {
+      "title": "Weekend, August 21–22",
+      "ot": "Psalms 120–125",
+      "nt": "1 Corinthians 7",
+      "kind": "weekend"
+    },
+    "2027-08-22": {
+      "title": "Weekend, August 21–22",
+      "ot": "Psalms 120–125",
+      "nt": "1 Corinthians 7",
+      "kind": "weekend"
+    },
+    "2027-08-23": {
+      "title": "Monday, August 23",
+      "ot": "Psalms 126–127",
+      "nt": "1 Corinthians 8",
+      "kind": "day"
+    },
+    "2027-08-24": {
+      "title": "Tuesday, August 24",
+      "ot": "Psalms 128–130",
+      "nt": "1 Corinthians 9",
+      "kind": "day"
+    },
+    "2027-08-25": {
+      "title": "Wednesday, August 25",
+      "ot": "Psalms 131–133",
+      "nt": "1 Corinthians 10:1–22",
+      "kind": "day"
+    },
+    "2027-08-26": {
+      "title": "Thursday, August 26",
+      "ot": "Psalms 134–137",
+      "nt": "1 Corinthians 10:23–11:1",
+      "kind": "day"
+    },
+    "2027-08-27": {
+      "title": "Friday, August 27",
+      "ot": "Psalms 138–141",
+      "nt": "1 Corinthians 11:2–16",
+      "kind": "day"
+    },
+    "2027-08-28": {
+      "title": "Weekend, August 28–29",
+      "ot": "Psalms 142–145",
+      "nt": "1 Corinthians 11:17–12:11",
+      "kind": "weekend"
+    },
+    "2027-08-29": {
+      "title": "Weekend, August 28–29",
+      "ot": "Psalms 142–145",
+      "nt": "1 Corinthians 11:17–12:11",
+      "kind": "weekend"
+    },
+    "2027-08-30": {
+      "title": "Monday, August 30",
+      "ot": "Psalms 146–148",
+      "nt": "1 Corinthians 12:12–31",
+      "kind": "day"
+    },
+    "2027-08-31": {
+      "title": "Tuesday, August 31",
+      "ot": "Psalm 149–Proverbs 1",
+      "nt": "1 Corinthians 13",
+      "kind": "day"
+    },
+    "2027-09-01": {
+      "title": "Wednesday, September 1",
+      "ot": "Proverbs 2–4",
+      "nt": "1 Corinthians 14",
+      "kind": "day"
+    },
+    "2027-09-02": {
+      "title": "Thursday, September 2",
+      "ot": "Proverbs 5–6",
+      "nt": "1 Corinthians 15:1–34",
+      "kind": "day"
+    },
+    "2027-09-03": {
+      "title": "Friday, September 3",
+      "ot": "Proverbs 7–8",
+      "nt": "1 Corinthians 15:35–58",
+      "kind": "day"
+    },
+    "2027-09-04": {
+      "title": "Weekend, September 4–5",
+      "ot": "Proverbs 9–12",
+      "nt": "1 Corinthians 16:1–2 Corinthians 1",
+      "kind": "weekend"
+    },
+    "2027-09-05": {
+      "title": "Weekend, September 4–5",
+      "ot": "Proverbs 9–12",
+      "nt": "1 Corinthians 16:1–2 Corinthians 1",
+      "kind": "weekend"
+    },
+    "2027-09-06": {
+      "title": "Monday, September 6",
+      "ot": "Proverbs 13–14",
+      "nt": "2 Corinthians 2",
+      "kind": "day"
+    },
+    "2027-09-07": {
+      "title": "Tuesday, September 7",
+      "ot": "Proverbs 15–16",
+      "nt": "2 Corinthians 3",
+      "kind": "day"
+    },
+    "2027-09-08": {
+      "title": "Wednesday, September 8",
+      "ot": "Proverbs 17–18",
+      "nt": "2 Corinthians 4",
+      "kind": "day"
+    },
+    "2027-09-09": {
+      "title": "Thursday, September 9",
+      "ot": "Proverbs 19–20",
+      "nt": "2 Corinthians 5:1–6:13",
+      "kind": "day"
+    },
+    "2027-09-10": {
+      "title": "Friday, September 10",
+      "ot": "Proverbs 21–22",
+      "nt": "2 Corinthians 6:14–7:1",
+      "kind": "day"
+    },
+    "2027-09-11": {
+      "title": "Weekend, September 11–12",
+      "ot": "Proverbs 23–28",
+      "nt": "2 Corinthians 7:2–8:24",
+      "kind": "weekend"
+    },
+    "2027-09-12": {
+      "title": "Weekend, September 11–12",
+      "ot": "Proverbs 23–28",
+      "nt": "2 Corinthians 7:2–8:24",
+      "kind": "weekend"
+    },
+    "2027-09-13": {
+      "title": "Monday, September 13",
+      "ot": "Proverbs 29–30",
+      "nt": "2 Corinthians 9",
+      "kind": "day"
+    },
+    "2027-09-14": {
+      "title": "Tuesday, September 14",
+      "ot": "Proverbs 31–Ecclesiastes 2",
+      "nt": "2 Corinthians 10",
+      "kind": "day"
+    },
+    "2027-09-15": {
+      "title": "Wednesday, September 15",
+      "ot": "Ecclesiastes 3–4",
+      "nt": "2 Corinthians 11:1–15",
+      "kind": "day"
+    },
+    "2027-09-16": {
+      "title": "Thursday, September 16",
+      "ot": "Ecclesiastes 5–6",
+      "nt": "2 Corinthians 11:16–33",
+      "kind": "day"
+    },
+    "2027-09-17": {
+      "title": "Friday, September 17",
+      "ot": "Ecclesiastes 7–9",
+      "nt": "2 Corinthians 12",
+      "kind": "day"
+    },
+    "2027-09-18": {
+      "title": "Weekend, September 18–19",
+      "ot": "Ecclesiastes 10–Song of Solomon 3",
+      "nt": "2 Corinthians 13–Galatians 1",
+      "kind": "weekend"
+    },
+    "2027-09-19": {
+      "title": "Weekend, September 18–19",
+      "ot": "Ecclesiastes 10–Song of Solomon 3",
+      "nt": "2 Corinthians 13–Galatians 1",
+      "kind": "weekend"
+    },
+    "2027-09-20": {
+      "title": "Monday, September 20",
+      "ot": "Song of Solomon 4–6",
+      "nt": "Galatians 2",
+      "kind": "day"
+    },
+    "2027-09-21": {
+      "title": "Tuesday, September 21",
+      "ot": "Song of Solomon 7–Isaiah 1",
+      "nt": "Galatians 3",
+      "kind": "day"
+    },
+    "2027-09-22": {
+      "title": "Wednesday, September 22",
+      "ot": "Isaiah 2–3",
+      "nt": "Galatians 4",
+      "kind": "day"
+    },
+    "2027-09-23": {
+      "title": "Thursday, September 23",
+      "ot": "Isaiah 4–6",
+      "nt": "Galatians 5",
+      "kind": "day"
+    },
+    "2027-09-24": {
+      "title": "Friday, September 24",
+      "ot": "Isaiah 7–9",
+      "nt": "Galatians 6",
+      "kind": "day"
+    },
+    "2027-09-25": {
+      "title": "Weekend, September 25–26",
+      "ot": "Isaiah 10–14",
+      "nt": "Ephesians 1–2",
+      "kind": "weekend"
+    },
+    "2027-09-26": {
+      "title": "Weekend, September 25–26",
+      "ot": "Isaiah 10–14",
+      "nt": "Ephesians 1–2",
+      "kind": "weekend"
+    },
+    "2027-09-27": {
+      "title": "Monday, September 27",
+      "ot": "Isaiah 15–17",
+      "nt": "Ephesians 3",
+      "kind": "day"
+    },
+    "2027-09-28": {
+      "title": "Tuesday, September 28",
+      "ot": "Isaiah 18–20",
+      "nt": "Ephesians 4",
+      "kind": "day"
+    },
+    "2027-09-29": {
+      "title": "Wednesday, September 29",
+      "ot": "Isaiah 21–23",
+      "nt": "Ephesians 5",
+      "kind": "day"
+    },
+    "2027-09-30": {
+      "title": "Thursday, September 30",
+      "ot": "Isaiah 24–26",
+      "nt": "Ephesians 6",
+      "kind": "day"
+    },
+    "2027-10-01": {
+      "title": "Friday, October 1",
+      "ot": "Isaiah 27–28",
+      "nt": "Philippians 1",
+      "kind": "day"
+    },
+    "2027-10-02": {
+      "title": "Weekend, October 2–3",
+      "ot": "Isaiah 29–32",
+      "nt": "Philippians 2–3",
+      "kind": "weekend"
+    },
+    "2027-10-03": {
+      "title": "Weekend, October 2–3",
+      "ot": "Isaiah 29–32",
+      "nt": "Philippians 2–3",
+      "kind": "weekend"
+    },
+    "2027-10-04": {
+      "title": "Monday, October 4",
+      "ot": "Isaiah 33–34",
+      "nt": "Philippians 4",
+      "kind": "day"
+    },
+    "2027-10-05": {
+      "title": "Tuesday, October 5",
+      "ot": "Isaiah 35–37",
+      "nt": "Colossians 1:1–2:5",
+      "kind": "day"
+    },
+    "2027-10-06": {
+      "title": "Wednesday, October 6",
+      "ot": "Isaiah 38–40",
+      "nt": "Colossians 2:6–3:17",
+      "kind": "day"
+    },
+    "2027-10-07": {
+      "title": "Thursday, October 7",
+      "ot": "Isaiah 41–42",
+      "nt": "Colossians 3:18–4:18",
+      "kind": "day"
+    },
+    "2027-10-08": {
+      "title": "Friday, October 8",
+      "ot": "Isaiah 43–44",
+      "nt": "1 Thessalonians 1",
+      "kind": "day"
+    },
+    "2027-10-09": {
+      "title": "Weekend, October 9–10",
+      "ot": "Isaiah 45–50",
+      "nt": "1 Thessalonians 2:1–3:5",
+      "kind": "weekend"
+    },
+    "2027-10-10": {
+      "title": "Weekend, October 9–10",
+      "ot": "Isaiah 45–50",
+      "nt": "1 Thessalonians 2:1–3:5",
+      "kind": "weekend"
+    },
+    "2027-10-11": {
+      "title": "Monday, October 11",
+      "ot": "Isaiah 51–53",
+      "nt": "1 Thessalonians 3:6–13",
+      "kind": "day"
+    },
+    "2027-10-12": {
+      "title": "Tuesday, October 12",
+      "ot": "Isaiah 54–55",
+      "nt": "1 Thessalonians 4",
+      "kind": "day"
+    },
+    "2027-10-13": {
+      "title": "Wednesday, October 13",
+      "ot": "Isaiah 56–58",
+      "nt": "1 Thessalonians 5",
+      "kind": "day"
+    },
+    "2027-10-14": {
+      "title": "Thursday, October 14",
+      "ot": "Isaiah 59–61",
+      "nt": "2 Thessalonians 1",
+      "kind": "day"
+    },
+    "2027-10-15": {
+      "title": "Friday, October 15",
+      "ot": "Isaiah 62–64",
+      "nt": "2 Thessalonians 2",
+      "kind": "day"
+    },
+    "2027-10-16": {
+      "title": "Weekend, October 16–17",
+      "ot": "Isaiah 65–Jeremiah 3",
+      "nt": "2 Thessalonians 3–1 Timothy 1",
+      "kind": "weekend"
+    },
+    "2027-10-17": {
+      "title": "Weekend, October 16–17",
+      "ot": "Isaiah 65–Jeremiah 3",
+      "nt": "2 Thessalonians 3–1 Timothy 1",
+      "kind": "weekend"
+    },
+    "2027-10-18": {
+      "title": "Monday, October 18",
+      "ot": "Jeremiah 4–5",
+      "nt": "1 Timothy 2",
+      "kind": "day"
+    },
+    "2027-10-19": {
+      "title": "Tuesday, October 19",
+      "ot": "Jeremiah 6–7",
+      "nt": "1 Timothy 3",
+      "kind": "day"
+    },
+    "2027-10-20": {
+      "title": "Wednesday, October 20",
+      "ot": "Jeremiah 8–9",
+      "nt": "1 Timothy 4",
+      "kind": "day"
+    },
+    "2027-10-21": {
+      "title": "Thursday, October 21",
+      "ot": "Jeremiah 10–11",
+      "nt": "1 Timothy 5:1–6:2a",
+      "kind": "day"
+    },
+    "2027-10-22": {
+      "title": "Friday, October 22",
+      "ot": "Jeremiah 12–13",
+      "nt": "1 Timothy 6:2b–21",
+      "kind": "day"
+    },
+    "2027-10-23": {
+      "title": "Weekend, October 23–24",
+      "ot": "Jeremiah 14–17",
+      "nt": "2 Timothy 1–2",
+      "kind": "weekend"
+    },
+    "2027-10-24": {
+      "title": "Weekend, October 23–24",
+      "ot": "Jeremiah 14–17",
+      "nt": "2 Timothy 1–2",
+      "kind": "weekend"
+    },
+    "2027-10-25": {
+      "title": "Monday, October 25",
+      "ot": "Jeremiah 18–20",
+      "nt": "2 Timothy 3",
+      "kind": "day"
+    },
+    "2027-10-26": {
+      "title": "Tuesday, October 26",
+      "ot": "Jeremiah 21–23",
+      "nt": "2 Timothy 4",
+      "kind": "day"
+    },
+    "2027-10-27": {
+      "title": "Wednesday, October 27",
+      "ot": "Jeremiah 24–26",
+      "nt": "Titus 1",
+      "kind": "day"
+    },
+    "2027-10-28": {
+      "title": "Thursday, October 28",
+      "ot": "Jeremiah 27–28",
+      "nt": "Titus 2",
+      "kind": "day"
+    },
+    "2027-10-29": {
+      "title": "Friday, October 29",
+      "ot": "Jeremiah 29–30",
+      "nt": "Titus 3",
+      "kind": "day"
+    },
+    "2027-10-30": {
+      "title": "Weekend, October 30–31",
+      "ot": "Jeremiah 31–36",
+      "nt": "Philemon–Hebrews 1",
+      "kind": "weekend"
+    },
+    "2027-10-31": {
+      "title": "Weekend, October 30–31",
+      "ot": "Jeremiah 31–36",
+      "nt": "Philemon–Hebrews 1",
+      "kind": "weekend"
+    },
+    "2027-11-01": {
+      "title": "Monday, November 1",
+      "ot": "Jeremiah 37–38",
+      "nt": "Hebrews 2",
+      "kind": "day"
+    },
+    "2027-11-02": {
+      "title": "Tuesday, November 2",
+      "ot": "Jeremiah 39–41",
+      "nt": "Hebrews 3:1–4:13",
+      "kind": "day"
+    },
+    "2027-11-03": {
+      "title": "Wednesday, November 3",
+      "ot": "Jeremiah 42–43",
+      "nt": "Hebrews 4:14–5:10",
+      "kind": "day"
+    },
+    "2027-11-04": {
+      "title": "Thursday, November 4",
+      "ot": "Jeremiah 44–45",
+      "nt": "Hebrews 5:11–6:12",
+      "kind": "day"
+    },
+    "2027-11-05": {
+      "title": "Friday, November 5",
+      "ot": "Jeremiah 46–48",
+      "nt": "Hebrews 6:13–7:10",
+      "kind": "day"
+    },
+    "2027-11-06": {
+      "title": "Weekend, November 6–7",
+      "ot": "Jeremiah 49–Lamentations 2",
+      "nt": "Hebrews 7:11–28",
+      "kind": "weekend"
+    },
+    "2027-11-07": {
+      "title": "Weekend, November 6–7",
+      "ot": "Jeremiah 49–Lamentations 2",
+      "nt": "Hebrews 7:11–28",
+      "kind": "weekend"
+    },
+    "2027-11-08": {
+      "title": "Monday, November 8",
+      "ot": "Lamentations 3–4",
+      "nt": "Hebrews 8",
+      "kind": "day"
+    },
+    "2027-11-09": {
+      "title": "Tuesday, November 9",
+      "ot": "Lamentations 5–Ezekiel 1",
+      "nt": "Hebrews 9",
+      "kind": "day"
+    },
+    "2027-11-10": {
+      "title": "Wednesday, November 10",
+      "ot": "Ezekiel 2–3",
+      "nt": "Hebrews 10",
+      "kind": "day"
+    },
+    "2027-11-11": {
+      "title": "Thursday, November 11",
+      "ot": "Ezekiel 4–6",
+      "nt": "Hebrews 11:1–16",
+      "kind": "day"
+    },
+    "2027-11-12": {
+      "title": "Friday, November 12",
+      "ot": "Ezekiel 7–9",
+      "nt": "Hebrews 11:17–40",
+      "kind": "day"
+    },
+    "2027-11-13": {
+      "title": "Weekend, November 13–14",
+      "ot": "Ezekiel 10–14",
+      "nt": "Hebrews 12–13",
+      "kind": "weekend"
+    },
+    "2027-11-14": {
+      "title": "Weekend, November 13–14",
+      "ot": "Ezekiel 10–14",
+      "nt": "Hebrews 12–13",
+      "kind": "weekend"
+    },
+    "2027-11-15": {
+      "title": "Monday, November 15",
+      "ot": "Ezekiel 15–17",
+      "nt": "James 1",
+      "kind": "day"
+    },
+    "2027-11-16": {
+      "title": "Tuesday, November 16",
+      "ot": "Ezekiel 18–20",
+      "nt": "James 2",
+      "kind": "day"
+    },
+    "2027-11-17": {
+      "title": "Wednesday, November 17",
+      "ot": "Ezekiel 21",
+      "nt": "James 3",
+      "kind": "day"
+    },
+    "2027-11-18": {
+      "title": "Thursday, November 18",
+      "ot": "Ezekiel 22–24",
+      "nt": "James 4",
+      "kind": "day"
+    },
+    "2027-11-19": {
+      "title": "Friday, November 19",
+      "ot": "Ezekiel 25–26",
+      "nt": "James 5",
+      "kind": "day"
+    },
+    "2027-11-20": {
+      "title": "Weekend, November 20–21",
+      "ot": "Ezekiel 27–29",
+      "nt": "1 Peter 1–2",
+      "kind": "weekend"
+    },
+    "2027-11-21": {
+      "title": "Weekend, November 20–21",
+      "ot": "Ezekiel 27–29",
+      "nt": "1 Peter 1–2",
+      "kind": "weekend"
+    },
+    "2027-11-22": {
+      "title": "Monday, November 22",
+      "ot": "Ezekiel 30–31",
+      "nt": "1 Peter 3",
+      "kind": "day"
+    },
+    "2027-11-23": {
+      "title": "Tuesday, November 23",
+      "ot": "Ezekiel 32–34",
+      "nt": "1 Peter 4",
+      "kind": "day"
+    },
+    "2027-11-24": {
+      "title": "Wednesday, November 24",
+      "ot": "Ezekiel 35–36",
+      "nt": "1 Peter 5",
+      "kind": "day"
+    },
+    "2027-11-25": {
+      "title": "Thursday, November 25",
+      "ot": "Ezekiel 37–38",
+      "nt": "2 Peter 1",
+      "kind": "day"
+    },
+    "2027-11-26": {
+      "title": "Friday, November 26",
+      "ot": "Ezekiel 39–40",
+      "nt": "2 Peter 2",
+      "kind": "day"
+    },
+    "2027-11-27": {
+      "title": "Weekend, November 27–28",
+      "ot": "Ezekiel 41–44",
+      "nt": "2 Peter 3–1 John 1",
+      "kind": "weekend"
+    },
+    "2027-11-28": {
+      "title": "Weekend, November 27–28",
+      "ot": "Ezekiel 41–44",
+      "nt": "2 Peter 3–1 John 1",
+      "kind": "weekend"
+    },
+    "2027-11-29": {
+      "title": "Monday, November 29",
+      "ot": "Ezekiel 45–46",
+      "nt": "1 John 2",
+      "kind": "day"
+    },
+    "2027-11-30": {
+      "title": "Tuesday, November 30",
+      "ot": "Ezekiel 47–48",
+      "nt": "1 John 3",
+      "kind": "day"
+    },
+    "2027-12-01": {
+      "title": "Wednesday, December 1",
+      "ot": "Daniel 1–2",
+      "nt": "1 John 4",
+      "kind": "day"
+    },
+    "2027-12-02": {
+      "title": "Thursday, December 2",
+      "ot": "Daniel 3–4",
+      "nt": "1 John 5",
+      "kind": "day"
+    },
+    "2027-12-03": {
+      "title": "Friday, December 3",
+      "ot": "Daniel 5–6",
+      "nt": "2 John",
+      "kind": "day"
+    },
+    "2027-12-04": {
+      "title": "Weekend, December 4–5",
+      "ot": "Daniel 7–12",
+      "nt": "3 John–Jude",
+      "kind": "weekend"
+    },
+    "2027-12-05": {
+      "title": "Weekend, December 4–5",
+      "ot": "Daniel 7–12",
+      "nt": "3 John–Jude",
+      "kind": "weekend"
+    },
+    "2027-12-06": {
+      "title": "Monday, December 6",
+      "ot": "Hosea 1–2",
+      "nt": "Revelation 1",
+      "kind": "day"
+    },
+    "2027-12-07": {
+      "title": "Tuesday, December 7",
+      "ot": "Hosea 3–4",
+      "nt": "Revelation 2",
+      "kind": "day"
+    },
+    "2027-12-08": {
+      "title": "Wednesday, December 8",
+      "ot": "Hosea 5–6",
+      "nt": "Revelation 3",
+      "kind": "day"
+    },
+    "2027-12-09": {
+      "title": "Thursday, December 9",
+      "ot": "Hosea 7–10",
+      "nt": "Revelation 4",
+      "kind": "day"
+    },
+    "2027-12-10": {
+      "title": "Friday, December 10",
+      "ot": "Hosea 11–14",
+      "nt": "Revelation 5",
+      "kind": "day"
+    },
+    "2027-12-11": {
+      "title": "Weekend, December 11–12",
+      "ot": "Joel 1–Amos 3",
+      "nt": "Revelation 6",
+      "kind": "weekend"
+    },
+    "2027-12-12": {
+      "title": "Weekend, December 11–12",
+      "ot": "Joel 1–Amos 3",
+      "nt": "Revelation 6",
+      "kind": "weekend"
+    },
+    "2027-12-13": {
+      "title": "Monday, December 13",
+      "ot": "Amos 4–6",
+      "nt": "Revelation 7",
+      "kind": "day"
+    },
+    "2027-12-14": {
+      "title": "Tuesday, December 14",
+      "ot": "Amos 7–9",
+      "nt": "Revelation 8",
+      "kind": "day"
+    },
+    "2027-12-15": {
+      "title": "Wednesday, December 15",
+      "ot": "Obadiah–Jonah 3",
+      "nt": "Revelation 9",
+      "kind": "day"
+    },
+    "2027-12-16": {
+      "title": "Thursday, December 16",
+      "ot": "Jonah 4–Micah 2",
+      "nt": "Revelation 10",
+      "kind": "day"
+    },
+    "2027-12-17": {
+      "title": "Friday, December 17",
+      "ot": "Micah 3",
+      "nt": "Revelation 11",
+      "kind": "day"
+    },
+    "2027-12-18": {
+      "title": "Weekend, December 18–19",
+      "ot": "Micah 4–Nahum 1",
+      "nt": "Revelation 12",
+      "kind": "weekend"
+    },
+    "2027-12-19": {
+      "title": "Weekend, December 18–19",
+      "ot": "Micah 4–Nahum 1",
+      "nt": "Revelation 12",
+      "kind": "weekend"
+    },
+    "2027-12-20": {
+      "title": "Monday, December 20",
+      "ot": "Nahum 2–3",
+      "nt": "Revelation 13",
+      "kind": "day"
+    },
+    "2027-12-21": {
+      "title": "Tuesday, December 21",
+      "ot": "Habakkuk 1–2",
+      "nt": "Revelation 14",
+      "kind": "day"
+    },
+    "2027-12-22": {
+      "title": "Wednesday, December 22",
+      "ot": "Habakkuk 3–Zephaniah 2",
+      "nt": "Revelation 15",
+      "kind": "day"
+    },
+    "2027-12-23": {
+      "title": "Thursday, December 23",
+      "ot": "Zephaniah 3–Haggai 2",
+      "nt": "Revelation 16",
+      "kind": "day"
+    },
+    "2027-12-24": {
+      "title": "Friday, December 24",
+      "ot": "Zechariah 1–3",
+      "nt": "Revelation 17",
+      "kind": "day"
+    },
+    "2027-12-25": {
+      "title": "Weekend, December 25–26",
+      "ot": "Zechariah 4–9",
+      "nt": "Revelation 18",
+      "kind": "weekend"
+    },
+    "2027-12-26": {
+      "title": "Weekend, December 25–26",
+      "ot": "Zechariah 4–9",
+      "nt": "Revelation 18",
+      "kind": "weekend"
+    },
+    "2027-12-27": {
+      "title": "Monday, December 27",
+      "ot": "Zechariah 10–12",
+      "nt": "Revelation 19",
+      "kind": "day"
+    },
+    "2027-12-28": {
+      "title": "Tuesday, December 28",
+      "ot": "Zechariah 13–14",
+      "nt": "Revelation 20",
+      "kind": "day"
+    },
+    "2027-12-29": {
+      "title": "Wednesday, December 29",
+      "ot": "Malachi 1–2",
+      "nt": "Revelation 21",
+      "kind": "day"
+    },
+    "2027-12-30": {
+      "title": "Thursday, December 30",
+      "ot": "Malachi 3",
+      "nt": "Revelation 22:1–7",
+      "kind": "day"
+    },
+    "2027-12-31": {
+      "title": "Friday, December 31",
+      "ot": "Malachi 4",
+      "nt": "Revelation 22:8–21",
+      "kind": "day"
+    }
+  }
+}
