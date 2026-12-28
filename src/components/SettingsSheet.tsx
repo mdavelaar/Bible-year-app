@@ -14,6 +14,7 @@ export function SettingsSheet({
   onResetStartDate,
   onBackup,
   onRestore,
+  onClearProgress,
   onPrefsChange,
 }: {
   open: boolean;
@@ -24,6 +25,7 @@ export function SettingsSheet({
   onResetStartDate: () => void;
   onBackup: () => void;
   onRestore: (file: File) => void;
+  onClearProgress: () => void;
   onPrefsChange: (prefs: ReminderPrefs) => void;
 }) {
   const restoreInput = useRef<HTMLInputElement>(null);
@@ -89,8 +91,8 @@ export function SettingsSheet({
           <p className="section-title settings-label">Back up / Restore</p>
           <p className="help reminder-help">Progress stays on this device.</p>
           <div className="settings-actions">
-            <button type="button" onClick={onBackup}>Back up</button>
-            <button type="button" onClick={() => restoreInput.current?.click()}>Restore</button>
+            <button type="button" className="settings-action-btn" onClick={onBackup}>Back up</button>
+            <button type="button" className="settings-action-btn" onClick={() => restoreInput.current?.click()}>Restore</button>
           </div>
           <input
             ref={restoreInput}
@@ -103,6 +105,12 @@ export function SettingsSheet({
               if (file) onRestore(file);
             }}
           />
+        </section>
+
+        <section className="settings-block">
+          <button type="button" className="settings-danger" onClick={onClearProgress}>
+            Clear progress
+          </button>
         </section>
       </div>
     </div>
