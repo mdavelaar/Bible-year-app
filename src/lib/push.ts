@@ -123,9 +123,20 @@ export async function currentPushSubscription(): Promise<PushSubscription | null
   return registration.pushManager.getSubscription();
 }
 
+export async function requestReminderPermission(): Promise<void> {
+  if (!("Notification" in window) || !("PushManager" in window)) {
+    throw new Error("This browser does not support push notifications.");
+  }
+  const permission = await Notification.requestPermission();
+  if (permission !== "granted") {
+    throw new Error("Notifications are blocked for this app.");
+  }
+}
+
 export async function subscribeToPush(
   prefs: ReminderPrefs,
   reading?: NextReadingSync,
+  options?: { attempts?: number },
 ): Promise<void> {
   if (!pushConfigured()) {
     throw new Error("Daily reminder setup is pending.");
@@ -133,10 +144,8 @@ export async function subscribeToPush(
   if (!("Notification" in window) || !("PushManager" in window)) {
     throw new Error("This browser does not support push notifications.");
   }
-
-  const permission = await Notification.requestPermission();
-  if (permission !== "granted") {
-    throw new Error("Notifications are blocked for this app.");
+  if (Notification.permission !== "granted") {
+    await requestReminderPermission();
   }
 
   const registration = await serviceWorkerRegistration();
@@ -155,28 +164,31 @@ export async function subscribeToPush(
     throw new Error("The push subscription was incomplete.");
   }
 
-  await postSubscription({
-    endpoint: json.endpoint,
-    keys: { p256dh: json.keys.p256dh, auth: json.keys.auth },
-    hour: prefs.hour,
-    minute: prefs.minute,
-    timezone: detectedTimeZone(),
-    nextReading: reading?.complete ? "" : reading?.nextReading,
-    complete: Boolean(reading?.complete),
-  });
+  await postSubscription(
+    {
+      endpoint: json.endpoint,
+      keys: { p256dh: json.keys.p256dh, auth: json.keys.auth },
+      hour: prefs.hour,
+      minute: prefs.minute,
+      timezone: detectedTimeZone(),
+      nextReading: reading?.complete ? "" : reading?.nextReading,
+      complete: Boolean(reading?.complete),
+    },
+    options?.attempts ?? 1,
+  );
 }
 
 function reminderErrorMessage(error: unknown): string {
   const message = error instanceof Error ? error.message : "";
   if (!message || message === "Load failed" || message === "Failed to fetch") {
-    return "The reminder could not be saved.";
+    return "Couldn’t turn on reminders. Check your connection and try again.";
   }
   return message;
 }
 
-async function postSubscription(body: Record<string, unknown>): Promise<void> {
+async function postSubscription(body: Record<string, unknown>, attempts = 3): Promise<void> {
   let lastError: unknown;
-  for (let attempt = 0; attempt < 3; attempt += 1) {
+  for (let attempt = 0; attempt < attempts; attempt += 1) {
     try {
       const response = await fetch(`${pushWorkerUrl()}/subscribe`, {
         method: "POST",
@@ -191,7 +203,9 @@ async function postSubscription(body: Record<string, unknown>): Promise<void> {
     } catch (error) {
       lastError = error;
     }
-    await new Promise((resolve) => window.setTimeout(resolve, 300 * (attempt + 1)));
+    if (attempt < attempts - 1) {
+      await new Promise((resolve) => window.setTimeout(resolve, 300 * (attempt + 1)));
+    }
   }
   throw new Error(reminderErrorMessage(lastError));
 }
