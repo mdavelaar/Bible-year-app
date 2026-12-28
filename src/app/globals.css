@@ -338,3 +338,68 @@ h1 {
   color: var(--muted);
   line-height: 1.45;
 }
+
+.reminder-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  padding: 14px 16px 16px;
+  margin: 14px 0 8px;
+}
+
+.reminder-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.reminder-title {
+  margin: 0 0 4px;
+}
+
+.reminder-help {
+  margin: 8px 0 0;
+}
+
+.reminder-toggle input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent);
+  margin-top: 4px;
+}
+
+.reminder-time {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.reminder-time select {
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  padding: 6px 10px;
+}
+
+.reminder-status {
+  margin-top: 8px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

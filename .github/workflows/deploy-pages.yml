@@ -39,6 +39,8 @@ jobs:
         env:
           REPO_NAME: ${{ github.event.repository.name }}
           OWNER: ${{ github.repository_owner }}
+          NEXT_PUBLIC_PUSH_WORKER_URL: ${{ vars.NEXT_PUBLIC_PUSH_WORKER_URL || secrets.NEXT_PUBLIC_PUSH_WORKER_URL }}
+          NEXT_PUBLIC_VAPID_PUBLIC_KEY: ${{ vars.NEXT_PUBLIC_VAPID_PUBLIC_KEY || secrets.NEXT_PUBLIC_VAPID_PUBLIC_KEY }}
         run: |
           # Project sites are served at https://<owner>.github.io/<repo>/, so the
           # app must know its subpath. A "<owner>.github.io" repo is served at the root.

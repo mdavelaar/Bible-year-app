@@ -12,6 +12,7 @@ import {
   type Checks,
 } from "@/lib/progress-store";
 import { readingEsvUrl } from "@/lib/reference";
+import { DailyReminder } from "@/components/DailyReminder";
 
 type View = "today" | "catchup" | "year";
 
@@ -66,13 +67,23 @@ export function ReadingApp() {
         load().catch(() => undefined);
       }
     };
+    const params = new URLSearchParams(window.location.search);
+    const viewParam = params.get("view");
+    if (viewParam === "today" || viewParam === "catchup" || viewParam === "year") {
+      setView(viewParam);
+    }
+    const onWorkerMessage = (event: MessageEvent) => {
+      if (event.data?.type === "OPEN_TODAY") setView("today");
+    };
     window.addEventListener("focus", refreshDate);
     document.addEventListener("visibilitychange", onVisible);
+    navigator.serviceWorker?.addEventListener("message", onWorkerMessage);
     const timer = window.setInterval(refreshDate, 60_000);
     return () => {
       cancelled = true;
       window.removeEventListener("focus", refreshDate);
       document.removeEventListener("visibilitychange", onVisible);
+      navigator.serviceWorker?.removeEventListener("message", onWorkerMessage);
       window.clearInterval(timer);
     };
   }, [load]);
@@ -167,22 +178,25 @@ export function ReadingApp() {
       </section>
 
       {view === "year" ? (
-        <p className="backup-line">
-          Progress stays on this device.
-          <button type="button" onClick={downloadBackup}>Back up</button>
-          <button type="button" onClick={() => restoreInput.current?.click()}>Restore</button>
-          <input
-            ref={restoreInput}
-            type="file"
-            accept="application/json,.json"
-            hidden
-            onChange={(event) => {
-              const file = event.target.files?.[0];
-              event.target.value = "";
-              if (file) restoreBackup(file).catch(() => undefined);
-            }}
-          />
-        </p>
+        <>
+          <p className="backup-line">
+            Progress stays on this device.
+            <button type="button" onClick={downloadBackup}>Back up</button>
+            <button type="button" onClick={() => restoreInput.current?.click()}>Restore</button>
+            <input
+              ref={restoreInput}
+              type="file"
+              accept="application/json,.json"
+              hidden
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                event.target.value = "";
+                if (file) restoreBackup(file).catch(() => undefined);
+              }}
+            />
+          </p>
+          <DailyReminder />
+        </>
       ) : null}
 
       {!ready ? <p className="help">Loading your progress…</p> : null}

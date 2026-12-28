@@ -2,6 +2,8 @@
 
 # dependencies
 /node_modules
+/push-worker/node_modules
+/push-worker/.wrangler
 /.pnp
 .pnp.*
 .yarn/*
