@@ -24,7 +24,6 @@ import { readingEsvUrl } from "@/lib/reference";
 import {
   defaultSchedule,
   entryForDatePreferIncomplete,
-  eyebrowForPlan,
   firstIncompleteIndex,
   paceStatus,
   planBounds,
@@ -256,6 +255,23 @@ export function ReadingApp() {
     URL.revokeObjectURL(url);
   }
 
+  async function clearProgress() {
+    if (!window.confirm("Clear all reading checkmarks on this device? Your start date will stay the same.")) {
+      return;
+    }
+    const nextSchedule = scheduleFromStartDate(scheduleRef.current.startDate);
+    setError("");
+    try {
+      await persist({}, nextSchedule);
+      checksRef.current = {};
+      scheduleRef.current = nextSchedule;
+      setChecks({});
+      setSchedule(nextSchedule);
+    } catch {
+      setError("Progress could not be cleared on this device.");
+    }
+  }
+
   async function restoreBackup(file: File) {
     setError("");
     try {
@@ -301,7 +317,7 @@ export function ReadingApp() {
     <div className="app-shell">
       <header className="topbar">
         <div>
-          <p className="eyebrow">{eyebrowForPlan(entries)}</p>
+          <p className="eyebrow">Bible in a Year</p>
           <h1>{titleFor(view, today, beforePlan, afterPlan, planSpansYears)}</h1>
         </div>
         <button
@@ -395,6 +411,9 @@ export function ReadingApp() {
         onRestore={(file) => {
           restoreBackup(file).catch(() => undefined);
         }}
+        onClearProgress={() => {
+          clearProgress().catch(() => undefined);
+        }}
         onPrefsChange={(prefs) => {
           reminderPrefsRef.current = prefs;
           setReminderPrefs(prefs);
@@ -481,15 +500,19 @@ function TodayView({
             <p>The plan starts {formatIsoLong(startDate, true)}.</p>
             <p>You can look ahead now. Today is {formatLocalLong(new Date(`${today}T12:00:00`), true)}.</p>
           </section>
-          <p className="section-title">First readings</p>
+          <p className="section-title">Up Next</p>
           <EntryReadings entry={firstEntry} checks={checks} onToggle={onToggle} />
         </>
+      ) : null}
+
+      {catchUp.length > 0 ? (
+        <CatchUpSection entries={catchUp} checks={checks} onToggle={onToggle} />
       ) : null}
 
       {afterPlan ? (
         <section className="notice">
           <p>The scheduled readings are finished.</p>
-          <p>{catchUp.length > 0 ? "Catch up on anything still open below, or use Progress to look back." : "Use Progress to look back."}</p>
+          <p>{catchUp.length > 0 ? "Catch up on anything still open above, or use Progress to look back." : "Use Progress to look back."}</p>
         </section>
       ) : null}
 
@@ -504,10 +527,6 @@ function TodayView({
           <p className="section-title">{entry.kind === "weekend" ? entry.label : "Today’s readings"}</p>
           <EntryReadings entry={entry} checks={checks} onToggle={onToggle} />
         </>
-      ) : null}
-
-      {catchUp.length > 0 ? (
-        <CatchUpSection entries={catchUp} checks={checks} onToggle={onToggle} />
       ) : null}
     </>
   );
@@ -644,18 +663,10 @@ function ProgressView({
   onToggle: (entryId: string, track: Track) => void;
 }) {
   const groups = scheduledMonthGroups(entries);
-  const done = entries.reduce((sum, entry) => {
-    const state = checks[entry.id] ?? emptyChecks();
-    return sum + (state.ot ? 1 : 0) + (state.nt ? 1 : 0);
-  }, 0);
-  const total = entries.length * 2;
-  const percent = total === 0 ? 0 : (done / total) * 100;
-  const percentLabel = done === 0 ? "0%" : `${percent < 10 ? percent.toFixed(1) : Math.round(percent)}%`;
 
   return (
     <>
       <section className="progress-stats">
-        <p><strong>{done} of {total} readings</strong> · {percentLabel}</p>
         <p>{paceLabel}</p>
         <p>Finish date: {formatIsoLong(finishDate, true)}</p>
       </section>

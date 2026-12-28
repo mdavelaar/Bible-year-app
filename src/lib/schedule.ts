@@ -210,14 +210,6 @@ export function planBounds(entries: PlanEntry[]): { startDate: string; endDate: 
   };
 }
 
-export function eyebrowForPlan(entries: PlanEntry[]): string {
-  const { startDate, endDate } = planBounds(entries);
-  const startYear = startDate.slice(0, 4);
-  const endYear = endDate.slice(0, 4);
-  if (startYear === endYear) return `Bible in a Year ${startYear}`;
-  return `Bible in a Year ${startYear}–${endYear}`;
-}
-
 function indexForDate(entries: PlanEntry[], today: string): number {
   const direct = entries.findIndex((entry) => entry.dates.includes(today));
   if (direct >= 0) return direct;
