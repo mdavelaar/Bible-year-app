@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   currentPushSubscription,
   defaultReminderPrefs,
@@ -13,6 +13,7 @@ import {
   saveReminderPrefs,
   subscribeToPush,
   unsubscribeFromPush,
+  type NextReadingSync,
   type ReminderPrefs,
 } from "@/lib/push";
 
@@ -20,7 +21,13 @@ function timeValue(prefs: ReminderPrefs): string {
   return `${String(prefs.hour).padStart(2, "0")}:${String(prefs.minute).padStart(2, "0")}`;
 }
 
-export function DailyReminder() {
+export function DailyReminder({
+  reading,
+  onPrefsChange,
+}: {
+  reading: NextReadingSync;
+  onPrefsChange?: (prefs: ReminderPrefs) => void;
+}) {
   const [prefs, setPrefs] = useState<ReminderPrefs>(defaultReminderPrefs);
   const [ready, setReady] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -28,18 +35,23 @@ export function DailyReminder() {
   const [iosNeedsHomeScreen, setIosNeedsHomeScreen] = useState(false);
   const configured = pushConfigured();
   const times = useMemo(() => reminderTimeOptions(), []);
+  const onPrefsChangeRef = useRef(onPrefsChange);
+  onPrefsChangeRef.current = onPrefsChange;
 
   useEffect(() => {
     const loaded = loadReminderPrefs();
     loaded.timezone = detectedTimeZone();
     setPrefs(loaded);
+    saveReminderPrefs(loaded);
+    onPrefsChangeRef.current?.(loaded);
     setIosNeedsHomeScreen(isIosDevice() && !isStandaloneDisplay());
     currentPushSubscription()
       .then((subscription) => {
         if (subscription) {
-          const next = { ...loaded, enabled: true };
+          const next = { ...loaded, enabled: true, timezone: detectedTimeZone() };
           setPrefs(next);
           saveReminderPrefs(next);
+          onPrefsChangeRef.current?.(next);
         }
       })
       .catch(() => undefined)
@@ -49,20 +61,23 @@ export function DailyReminder() {
   async function update(next: ReminderPrefs, subscribe: boolean) {
     setBusy(true);
     setMessage("");
+    next = { ...next, timezone: detectedTimeZone() };
     try {
       if (subscribe) {
-        await subscribeToPush(next);
+        await subscribeToPush(next, reading);
         next = { ...next, enabled: true };
       } else if (!next.enabled) {
         await unsubscribeFromPush();
       }
       saveReminderPrefs(next);
       setPrefs(next);
+      onPrefsChange?.(next);
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "The reminder could not be updated.");
       const reverted = { ...next, enabled: false };
       saveReminderPrefs(reverted);
       setPrefs(reverted);
+      onPrefsChange?.(reverted);
     } finally {
       setBusy(false);
     }
@@ -71,10 +86,7 @@ export function DailyReminder() {
   return (
     <section className="reminder-card" aria-label="Daily Reminder">
       <div className="reminder-head">
-        <div>
-          <p className="section-title reminder-title">Daily Reminder</p>
-          <p className="help reminder-help">A morning notice with that day’s passages.</p>
-        </div>
+        <p className="section-title reminder-title">Daily Reminder</p>
         <label className="reminder-toggle">
           <span className="sr-only">Daily reminder</span>
           <input
@@ -113,8 +125,6 @@ export function DailyReminder() {
           ))}
         </select>
       </label>
-
-      <p className="help reminder-help">Timezone: {prefs.timezone}</p>
 
       {!configured ? (
         <p className="help reminder-help">Daily reminder setup is pending.</p>

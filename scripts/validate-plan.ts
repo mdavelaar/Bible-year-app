@@ -1,5 +1,11 @@
 import { PLAN_ENTRIES, PLAN_ISSUES, PLAN_YEAR } from "../src/lib/plan";
 import { esvPassageQuery, readingEsvUrl } from "../src/lib/reference";
+import {
+  defaultSchedule,
+  originalPlanMatchesDefaultSchedule,
+  scheduleEntries,
+  shiftRemainingToDate,
+} from "../src/lib/schedule";
 
 const errors = PLAN_ISSUES.filter((issue) => issue.level === "error");
 const notes = PLAN_ISSUES.filter((issue) => issue.level === "note");
@@ -77,3 +83,43 @@ if (errors.length) {
 }
 
 console.log("\nEvery day of 2027 is covered once, and both tracks run continuously.");
+
+const scheduleErrors: string[] = [];
+if (!originalPlanMatchesDefaultSchedule()) {
+  scheduleErrors.push("Default start date 2027-01-01 does not match the original Tabletalk dates.");
+}
+
+const sundayStart = scheduleEntries(PLAN_ENTRIES, defaultSchedule("2027-01-03"));
+if (sundayStart[0]?.kind !== "day" || sundayStart[0]?.startDate !== "2027-01-03" || sundayStart[0]?.endDate !== "2027-01-03") {
+  scheduleErrors.push("A Sunday start date should give that Sunday a single reading.");
+}
+if (sundayStart[1]?.startDate !== "2027-01-04") {
+  scheduleErrors.push("After a Sunday start, Monday should begin the next reading.");
+}
+
+const saturdayStart = scheduleEntries(PLAN_ENTRIES, defaultSchedule("2027-01-02"));
+if (saturdayStart[0]?.kind !== "weekend" || saturdayStart[0]?.dates.join(",") !== "2027-01-02,2027-01-03") {
+  scheduleErrors.push("A Saturday start date should keep Saturday and Sunday as one weekend reading.");
+}
+
+const shifted = shiftRemainingToDate(
+  defaultSchedule(),
+  PLAN_ENTRIES,
+  { "2027-01-01": { ot: true, nt: true } },
+  "2027-01-06",
+);
+const shiftedEntries = scheduleEntries(PLAN_ENTRIES, shifted);
+if (shiftedEntries[0]?.startDate !== "2027-01-01") {
+  scheduleErrors.push("Shifting remaining readings should leave completed earlier entries on their original dates.");
+}
+if (shiftedEntries[1]?.startDate !== "2027-01-06") {
+  scheduleErrors.push("Shifting remaining readings should place the first incomplete entry on the target date.");
+}
+
+if (scheduleErrors.length) {
+  console.log(`\n${scheduleErrors.length} schedule issue(s):`);
+  for (const error of scheduleErrors) console.log(`- ${error}`);
+  process.exit(1);
+}
+
+console.log("Dynamic schedule preserves weekends and matches the 2027 Tabletalk dates by default.");
