@@ -1,5 +1,6 @@
 export const REMINDER_STORAGE_KEY = "bible-year-reminder";
 export const REMINDER_SYNC_KEY = "bible-year-reminder-sync";
+const REMINDER_SYNCED_KEY = "bible-year-reminder-synced";
 
 export type ReminderPrefs = {
   enabled: boolean;
@@ -154,22 +155,64 @@ export async function subscribeToPush(
     throw new Error("The push subscription was incomplete.");
   }
 
-  const response = await fetch(`${pushWorkerUrl()}/subscribe`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      endpoint: json.endpoint,
-      keys: { p256dh: json.keys.p256dh, auth: json.keys.auth },
-      hour: prefs.hour,
-      minute: prefs.minute,
-      timezone: detectedTimeZone(),
-      nextReading: reading?.complete ? "" : reading?.nextReading,
-      complete: Boolean(reading?.complete),
-    }),
+  await postSubscription({
+    endpoint: json.endpoint,
+    keys: { p256dh: json.keys.p256dh, auth: json.keys.auth },
+    hour: prefs.hour,
+    minute: prefs.minute,
+    timezone: detectedTimeZone(),
+    nextReading: reading?.complete ? "" : reading?.nextReading,
+    complete: Boolean(reading?.complete),
   });
+}
 
-  if (!response.ok) {
-    throw new Error("The reminder could not be saved.");
+function reminderErrorMessage(error: unknown): string {
+  const message = error instanceof Error ? error.message : "";
+  if (!message || message === "Load failed" || message === "Failed to fetch") {
+    return "The reminder could not be saved.";
+  }
+  return message;
+}
+
+async function postSubscription(body: Record<string, unknown>): Promise<void> {
+  let lastError: unknown;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      const response = await fetch(`${pushWorkerUrl()}/subscribe`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      if (response.ok) {
+        rememberSynced(body);
+        return;
+      }
+      lastError = new Error("The reminder could not be saved.");
+    } catch (error) {
+      lastError = error;
+    }
+    await new Promise((resolve) => window.setTimeout(resolve, 300 * (attempt + 1)));
+  }
+  throw new Error(reminderErrorMessage(lastError));
+}
+
+function syncFingerprint(body: Record<string, unknown>): string {
+  return JSON.stringify(body);
+}
+
+function rememberSynced(body: Record<string, unknown>): void {
+  try {
+    localStorage.setItem(REMINDER_SYNCED_KEY, syncFingerprint(body));
+  } catch {
+    // Best-effort; a later sync can still write.
+  }
+}
+
+function alreadySynced(body: Record<string, unknown>): boolean {
+  try {
+    return localStorage.getItem(REMINDER_SYNCED_KEY) === syncFingerprint(body);
+  } catch {
+    return false;
   }
 }
 
@@ -215,23 +258,19 @@ export async function syncPushSubscription(
       return;
     }
 
-    const response = await fetch(`${pushWorkerUrl()}/subscribe`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        endpoint: json.endpoint,
-        keys: { p256dh: json.keys.p256dh, auth: json.keys.auth },
-        hour: prefs.hour,
-        minute: prefs.minute,
-        timezone: detectedTimeZone(),
-        nextReading: reading.complete ? "" : reading.nextReading,
-        complete: reading.complete,
-      }),
-    });
-    if (!response.ok) {
-      markSyncPending(true);
+    const body = {
+      endpoint: json.endpoint,
+      keys: { p256dh: json.keys.p256dh, auth: json.keys.auth },
+      hour: prefs.hour,
+      minute: prefs.minute,
+      timezone: detectedTimeZone(),
+      nextReading: reading.complete ? "" : reading.nextReading,
+      complete: reading.complete,
+    };
+    if (alreadySynced(body) && !reminderSyncPending()) {
       return;
     }
+    await postSubscription(body);
     markSyncPending(false);
   } catch {
     markSyncPending(true);

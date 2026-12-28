@@ -2,6 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SettingsSheet } from "@/components/SettingsSheet";
+import {
+  applyAppearance,
+  loadAppearance,
+  saveAppearance,
+  type AppearanceMode,
+} from "@/lib/appearance";
 import { formatIsoLong, formatLocalLong, formatMonthHeading, localISODate } from "@/lib/dates";
 import { PLAN_ENTRIES, type PlanEntry, type Track } from "@/lib/plan";
 import {
@@ -25,6 +31,7 @@ import {
   defaultSchedule,
   entryForDatePreferIncomplete,
   firstIncompleteIndex,
+  nextEntryAfterToday,
   paceStatus,
   planBounds,
   scheduleEntries,
@@ -71,6 +78,7 @@ export function ReadingApp() {
   const [openMonth, setOpenMonth] = useState<string>(() => localISODate().slice(0, 7));
   const [dismissed, setDismissed] = useState<{ behind?: string; ahead?: string }>({});
   const [reminderPrefs, setReminderPrefs] = useState<ReminderPrefs | null>(null);
+  const [appearance, setAppearance] = useState<AppearanceMode>("auto");
   const checksRef = useRef<Checks>({});
   const scheduleRef = useRef<ScheduleState>(defaultSchedule());
   const reminderPrefsRef = useRef<ReminderPrefs | null>(null);
@@ -150,6 +158,14 @@ export function ReadingApp() {
     saveReminderPrefs(loadedPrefs);
     reminderPrefsRef.current = loadedPrefs;
     setReminderPrefs(loadedPrefs);
+    const loadedAppearance = loadAppearance();
+    setAppearance(loadedAppearance);
+    applyAppearance(loadedAppearance);
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const onScheme = () => {
+      if (loadAppearance() === "auto") applyAppearance("auto");
+    };
+    media.addEventListener("change", onScheme);
 
     const onWorkerMessage = (event: MessageEvent) => {
       if (event.data?.type === "OPEN_TODAY") setView("today");
@@ -163,6 +179,7 @@ export function ReadingApp() {
       cancelled = true;
       window.removeEventListener("focus", syncVisible);
       window.removeEventListener("online", onOnline);
+      media.removeEventListener("change", onScheme);
       document.removeEventListener("visibilitychange", onVisible);
       navigator.serviceWorker?.removeEventListener("message", onWorkerMessage);
       window.clearInterval(timer);
@@ -190,6 +207,7 @@ export function ReadingApp() {
   }, [checks]);
 
   const todayEntry = entryForDatePreferIncomplete(entries, today, checks);
+  const tomorrowEntry = nextEntryAfterToday(entries, today, todayEntry);
   const beforePlan = today < bounds.startDate;
   const afterPlan = today > bounds.endDate;
   const planSpansYears = bounds.startDate.slice(0, 4) !== bounds.endDate.slice(0, 4);
@@ -245,8 +263,19 @@ export function ReadingApp() {
     }
   }
 
-  function downloadBackup() {
-    const blob = new Blob([backupPayload({ checks, schedule })], { type: "application/json" });
+  async function downloadBackup() {
+    const payload = backupPayload({ checks, schedule });
+    const file = new File([payload], "bible-year-progress.json", { type: "application/json" });
+    const shareData = { files: [file], title: "Bible Year backup" };
+    if (navigator.canShare?.(shareData)) {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+      }
+    }
+    const blob = new Blob([payload], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
@@ -255,8 +284,14 @@ export function ReadingApp() {
     URL.revokeObjectURL(url);
   }
 
+  function changeAppearance(mode: AppearanceMode) {
+    setAppearance(mode);
+    saveAppearance(mode);
+    applyAppearance(mode);
+  }
+
   async function clearProgress() {
-    if (!window.confirm("Clear all reading checkmarks on this device? Your start date will stay the same.")) {
+    if (!window.confirm("Reset reading progress on this device? Your start date will stay the same.")) {
       return;
     }
     const nextSchedule = scheduleFromStartDate(scheduleRef.current.startDate);
@@ -318,7 +353,7 @@ export function ReadingApp() {
       <header className="topbar">
         <div>
           <p className="eyebrow">Bible in a Year</p>
-          <h1>{titleFor(view, today, beforePlan, afterPlan, planSpansYears)}</h1>
+          <h1>{titleFor(view, today, beforePlan, afterPlan)}</h1>
         </div>
         <button
           type="button"
@@ -349,6 +384,7 @@ export function ReadingApp() {
           afterPlan={afterPlan}
           startDate={bounds.startDate}
           entry={todayEntry}
+          tomorrowEntry={tomorrowEntry}
           firstEntry={entries[0]}
           checks={checks}
           catchUp={catchUp}
@@ -399,15 +435,20 @@ export function ReadingApp() {
       <SettingsSheet
         open={settingsOpen}
         startDate={schedule.startDate}
+        appearance={appearance}
         reading={readingSync}
         onClose={() => setSettingsOpen(false)}
         onStartDateChange={(value) => {
           updateSchedule(scheduleFromStartDate(value)).catch(() => undefined);
         }}
-        onResetStartDate={() => {
-          updateSchedule(scheduleFromStartDate("2027-01-01")).catch(() => undefined);
+        onStartToday={() => {
+          if (!window.confirm("Start your plan today?")) return;
+          updateSchedule(scheduleFromStartDate(localISODate())).catch(() => undefined);
         }}
-        onBackup={downloadBackup}
+        onAppearanceChange={changeAppearance}
+        onBackup={() => {
+          downloadBackup().catch(() => undefined);
+        }}
         onRestore={(file) => {
           restoreBackup(file).catch(() => undefined);
         }}
@@ -429,12 +470,11 @@ function titleFor(
   today: string,
   beforePlan: boolean,
   afterPlan: boolean,
-  includeYear: boolean,
 ): string {
   if (view === "progress") return "Progress";
   if (beforePlan) return "Coming soon";
   if (afterPlan) return "Plan complete";
-  return formatLocalLong(new Date(`${today}T12:00:00`), includeYear);
+  return formatLocalLong(new Date(`${today}T12:00:00`));
 }
 
 function TodayView({
@@ -443,6 +483,7 @@ function TodayView({
   afterPlan,
   startDate,
   entry,
+  tomorrowEntry,
   firstEntry,
   checks,
   catchUp,
@@ -460,6 +501,7 @@ function TodayView({
   afterPlan: boolean;
   startDate: string;
   entry: PlanEntry | undefined;
+  tomorrowEntry: PlanEntry | undefined;
   firstEntry: PlanEntry;
   checks: Checks;
   catchUp: PlanEntry[];
@@ -527,6 +569,13 @@ function TodayView({
           <p className="section-title">{entry.kind === "weekend" ? entry.label : "Today’s readings"}</p>
           <EntryReadings entry={entry} checks={checks} onToggle={onToggle} />
         </>
+      ) : null}
+
+      {!beforePlan && tomorrowEntry ? (
+        <div className="tomorrow-block">
+          <p className="section-title">Tomorrow</p>
+          <EntryReadings entry={tomorrowEntry} checks={checks} onToggle={onToggle} />
+        </div>
       ) : null}
     </>
   );
@@ -613,32 +662,12 @@ function CatchUpSection({
   return (
     <>
       <p className="section-title">Catch up</p>
-      <div className="panel">
-        {entries.map((entry) => {
-          const state = checks[entry.id] ?? emptyChecks();
-          return (
-            <div className="catch-item" key={entry.id}>
-              <p className="item-date">{entry.label}</p>
-              {!state.ot ? (
-                <MiniRow
-                  passage={entry.ot.label}
-                  query={entry.ot.query}
-                  done={false}
-                  onToggle={() => onToggle(entry.id, "ot")}
-                />
-              ) : null}
-              {!state.nt ? (
-                <MiniRow
-                  passage={entry.nt.label}
-                  query={entry.nt.query}
-                  done={false}
-                  onToggle={() => onToggle(entry.id, "nt")}
-                />
-              ) : null}
-            </div>
-          );
-        })}
-      </div>
+      {entries.map((entry) => (
+        <div className="catch-entry" key={entry.id}>
+          <p className="item-date">{entry.label}</p>
+          <EntryReadings entry={entry} checks={checks} onToggle={onToggle} />
+        </div>
+      ))}
     </>
   );
 }

@@ -64,7 +64,14 @@ export function DailyReminder({
     next = { ...next, timezone: detectedTimeZone() };
     try {
       if (subscribe) {
-        await subscribeToPush(next, reading);
+        try {
+          await subscribeToPush(next, reading);
+        } catch (error) {
+          const subscription = await currentPushSubscription();
+          if (!subscription) throw error;
+          // The phone already has a push subscription. Keep the checkbox on and
+          // let the quiet background sync retry the Worker save.
+        }
         next = { ...next, enabled: true };
       } else if (!next.enabled) {
         await unsubscribeFromPush();
@@ -73,7 +80,12 @@ export function DailyReminder({
       setPrefs(next);
       onPrefsChange?.(next);
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "The reminder could not be updated.");
+      const message = error instanceof Error ? error.message : "";
+      setMessage(
+        !message || message === "Load failed" || message === "Failed to fetch"
+          ? "The reminder could not be updated."
+          : message,
+      );
       const reverted = { ...next, enabled: false };
       saveReminderPrefs(reverted);
       setPrefs(reverted);

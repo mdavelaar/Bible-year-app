@@ -244,53 +244,63 @@ export default {
     }
 
     if (request.method === "POST" && url.pathname === "/subscribe") {
-      let body: SubscribeBody;
       try {
-        body = (await request.json()) as SubscribeBody;
-      } catch {
-        return json({ error: "JSON body required." }, 400);
-      }
-      const parsed = parseSubscribe(body);
-      if (typeof parsed === "string") return json({ error: parsed }, 400);
-      const key = await subscriptionKey(parsed.endpoint);
-      const existingRaw = await env.SUBSCRIPTIONS.get(key);
-      let lastSentDate: string | undefined;
-      let previous: StoredSubscription | undefined;
-      if (existingRaw) {
+        let body: SubscribeBody;
         try {
-          previous = JSON.parse(existingRaw) as StoredSubscription;
-          lastSentDate = previous.lastSentDate;
+          body = (await request.json()) as SubscribeBody;
         } catch {
-          lastSentDate = undefined;
+          return json({ error: "JSON body required." }, 400);
         }
-      }
-      const nextReading =
-        parsed.nextReading !== undefined ? parsed.nextReading : previous?.nextReading;
-      const complete = parsed.complete === true || (parsed.nextReading === undefined && previous?.complete === true);
-      await env.SUBSCRIPTIONS.put(
-        key,
-        JSON.stringify({
+        const parsed = parseSubscribe(body);
+        if (typeof parsed === "string") return json({ error: parsed }, 400);
+        const key = await subscriptionKey(parsed.endpoint);
+        const existingRaw = await env.SUBSCRIPTIONS.get(key);
+        let lastSentDate: string | undefined;
+        let previous: StoredSubscription | undefined;
+        if (existingRaw) {
+          try {
+            previous = JSON.parse(existingRaw) as StoredSubscription;
+            lastSentDate = previous.lastSentDate;
+          } catch {
+            lastSentDate = undefined;
+          }
+        }
+        const nextReading =
+          parsed.nextReading !== undefined ? parsed.nextReading : previous?.nextReading;
+        const complete = parsed.complete === true || (parsed.nextReading === undefined && previous?.complete === true);
+        const record = JSON.stringify({
           ...parsed,
           lastSentDate,
           nextReading: complete ? "" : nextReading,
           complete: Boolean(complete),
-        }),
-      );
-      return json({ ok: true });
+        });
+        // Free KV plans have a low daily write cap. Skip no-op writes so reminder
+        // syncs do not exhaust that quota and crash the Worker.
+        if (existingRaw !== record) {
+          await env.SUBSCRIPTIONS.put(key, record);
+        }
+        return json({ ok: true });
+      } catch {
+        return json({ error: "The reminder could not be saved." }, 503);
+      }
     }
 
     if (request.method === "POST" && url.pathname === "/unsubscribe") {
-      let body: { endpoint?: unknown };
       try {
-        body = (await request.json()) as { endpoint?: unknown };
+        let body: { endpoint?: unknown };
+        try {
+          body = (await request.json()) as { endpoint?: unknown };
+        } catch {
+          return json({ error: "JSON body required." }, 400);
+        }
+        if (typeof body.endpoint !== "string" || !body.endpoint) {
+          return json({ error: "endpoint is required." }, 400);
+        }
+        await env.SUBSCRIPTIONS.delete(await subscriptionKey(body.endpoint));
+        return json({ ok: true });
       } catch {
-        return json({ error: "JSON body required." }, 400);
+        return json({ error: "The reminder could not be removed." }, 503);
       }
-      if (typeof body.endpoint !== "string" || !body.endpoint) {
-        return json({ error: "endpoint is required." }, 400);
-      }
-      await env.SUBSCRIPTIONS.delete(await subscriptionKey(body.endpoint));
-      return json({ ok: true });
     }
 
     return json({ error: "Not found." }, 404);
