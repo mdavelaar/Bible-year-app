@@ -6,11 +6,26 @@ export type BookProgress = {
   id: string;
   name: string;
   short: string;
+  label: string;
   testament: "ot" | "nt";
   read: number;
   total: number;
   complete: boolean;
 };
+
+const BOOK_LABELS: Record<string, string> = {
+  SNG: "Song of Sol.",
+  "1TH": "1 Thess.",
+  "2TH": "2 Thess.",
+};
+
+export function bookDisplayName(book: { id: string; name: string }): string {
+  return BOOK_LABELS[book.id] ?? book.name;
+}
+
+export function isLongBookLabel(label: string): boolean {
+  return label.length >= 11;
+}
 
 type ChapterMark = {
   lastVerse: number;
@@ -100,6 +115,7 @@ export function bookProgress(entries: PlanEntry[], checks: Checks): BookProgress
       id: book.id,
       name: book.name,
       short: book.short,
+      label: bookDisplayName(book),
       testament: book.testament,
       read,
       total: book.chapters.length,
