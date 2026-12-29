@@ -180,15 +180,16 @@ h1 {
 
 .reading-card.done .passage-link { color: var(--muted); }
 
-.tap-hint {
-  margin: -4px 2px 10px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
 .passage-chevron {
   flex: 0 0 auto;
   color: var(--muted);
+}
+
+.caught-up {
+  margin: 22px 2px 10px;
+  color: var(--muted);
+  font-size: 17px;
+  font-weight: 650;
 }
 
 .read-ahead-btn {
@@ -642,7 +643,7 @@ h1 {
   align-items: center;
   gap: 8px;
   max-width: min(390px, calc(100% - 32px));
-  padding: 10px 16px;
+  padding: 8px 8px 8px 16px;
   white-space: nowrap;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -655,6 +656,18 @@ h1 {
 
 .complete-toast span[aria-hidden="true"] {
   color: var(--accent);
+}
+
+.complete-toast-undo {
+  border: 0;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 13px;
+  border-radius: 999px;
+  min-height: 32px;
+  padding: 4px 12px;
+  cursor: pointer;
 }
 
 .progress-switch {
@@ -696,10 +709,10 @@ h1 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   min-height: 40px;
   margin-bottom: 8px;
-  padding: 8px 10px;
+  padding: 8px 8px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background:
@@ -712,6 +725,12 @@ h1 {
 .book-name {
   font-weight: 650;
   min-width: 0;
+  white-space: nowrap;
+}
+
+.book-name.long {
+  font-size: 12px;
+  letter-spacing: -0.02em;
 }
 
 .book-count {
@@ -725,10 +744,11 @@ h1 {
 }
 
 .esv-app-link {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  margin-top: 10px;
+  width: 100%;
+  margin-top: 12px;
   text-decoration: none;
 }
 

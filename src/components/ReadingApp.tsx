@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { SettingsSheet } from "@/components/SettingsSheet";
 import {
   applyAppearance,
@@ -9,7 +9,7 @@ import {
   type AppearanceMode,
 } from "@/lib/appearance";
 import { formatIsoLong, formatLocalLong, formatMonthHeading, localISODate } from "@/lib/dates";
-import { bookProgress } from "@/lib/book-progress";
+import { bookProgress, isLongBookLabel } from "@/lib/book-progress";
 import { PLAN_ENTRIES, type PlanEntry, type Track } from "@/lib/plan";
 import {
   backupPayload,
@@ -286,6 +286,28 @@ export function ReadingApp() {
     }
   }
 
+  async function uncompleteDay(entryId: string) {
+    const previous = checksRef.current[entryId] ?? emptyChecks();
+    const nextChecks = {
+      ...checksRef.current,
+      [entryId]: { ot: false, nt: false },
+    };
+    checksRef.current = nextChecks;
+    setChecks(nextChecks);
+    setError("");
+    try {
+      await persist(nextChecks, scheduleRef.current);
+    } catch {
+      const reverted = {
+        ...checksRef.current,
+        [entryId]: previous,
+      };
+      checksRef.current = reverted;
+      setChecks(reverted);
+      setError("That change could not be saved on this device.");
+    }
+  }
+
   async function updateSchedule(nextSchedule: ScheduleState) {
     const previous = scheduleRef.current;
     scheduleRef.current = nextSchedule;
@@ -432,6 +454,7 @@ export function ReadingApp() {
           behindDays={pace.days}
           aheadDays={pace.days}
           onToggle={toggle}
+          onUncomplete={uncompleteDay}
           onShift={applyShift}
           onDismissBehind={() => dismissBanner("behind")}
           onDismissAhead={() => dismissBanner("ahead")}
@@ -456,7 +479,7 @@ export function ReadingApp() {
       <nav className="bottom-nav" aria-label="Main">
         {(
           [
-            ["today", "Today"],
+            ["today", "Readings"],
             ["progress", "Progress"],
           ] as const
         ).map(([id, label]) => (
@@ -532,6 +555,7 @@ function TodayView({
   behindDays,
   aheadDays,
   onToggle,
+  onUncomplete,
   onShift,
   onDismissBehind,
   onDismissAhead,
@@ -552,6 +576,7 @@ function TodayView({
   behindDays: number;
   aheadDays: number;
   onToggle: (entryId: string, track: Track) => void;
+  onUncomplete: (entryId: string) => void;
   onShift: () => void;
   onDismissBehind: () => void;
   onDismissAhead: () => void;
@@ -564,14 +589,46 @@ function TodayView({
   const todayDone = Boolean(entry && (checks[entry.id]?.ot && checks[entry.id]?.nt));
   const tomorrowDone = Boolean(tomorrowEntry && checks[tomorrowEntry.id]?.ot && checks[tomorrowEntry.id]?.nt);
   const tomorrowIndex = tomorrowEntry ? entries.findIndex((item) => item.id === tomorrowEntry.id) : -1;
-  const readAheadEntries =
-    tomorrowIndex >= 0 ? entries.slice(tomorrowIndex + 1, tomorrowIndex + 1 + readAheadCount) : [];
+  const readAheadEntries = useMemo(
+    () => (tomorrowIndex >= 0 ? entries.slice(tomorrowIndex + 1, tomorrowIndex + 1 + readAheadCount) : []),
+    [entries, readAheadCount, tomorrowIndex],
+  );
   const nextReadAhead =
     tomorrowIndex >= 0 ? entries[tomorrowIndex + 1 + readAheadCount] : undefined;
   const readAheadReady =
     todayDone &&
     tomorrowDone &&
     readAheadEntries.every((item) => checks[item.id]?.ot && checks[item.id]?.nt);
+
+  const watchedEntries = useMemo(() => {
+    const list = [...pastDue];
+    if (entry) list.push(entry);
+    if (tomorrowEntry) list.push(tomorrowEntry);
+    list.push(...readAheadEntries);
+    return list;
+  }, [entry, pastDue, readAheadEntries, tomorrowEntry]);
+  const completion = useDayCompletion(checks, watchedEntries);
+
+  const todayVisible = Boolean(!beforePlan && !afterPlan && entry && completion.isVisible(entry));
+  const tomorrowVisible = Boolean(!beforePlan && tomorrowEntry && completion.isVisible(tomorrowEntry));
+  const visibleReadAhead = readAheadEntries.filter((item) => completion.isVisible(item));
+  const catchUpVisible = pastDue.some((item) => completion.isVisible(item));
+  const nothingLeft =
+    !beforePlan &&
+    !afterPlan &&
+    !todayVisible &&
+    !tomorrowVisible &&
+    visibleReadAhead.length === 0 &&
+    !catchUpVisible &&
+    Boolean(entry ? todayDone : true) &&
+    Boolean(!tomorrowEntry || tomorrowDone);
+
+  async function undoComplete() {
+    if (!completion.toast) return;
+    const entryId = completion.toast.entryId;
+    completion.clearToast();
+    await onUncomplete(entryId);
+  }
 
   return (
     <>
@@ -607,7 +664,13 @@ function TodayView({
       ) : null}
 
       {pastDue.length > 0 ? (
-        <CatchUpSection entries={pastDue} checks={checks} onToggle={onToggle} />
+        <CatchUpSection
+          entries={pastDue}
+          checks={checks}
+          leaving={completion.leaving}
+          isVisible={completion.isVisible}
+          onToggle={onToggle}
+        />
       ) : null}
 
       {afterPlan ? (
@@ -623,28 +686,33 @@ function TodayView({
         </section>
       ) : null}
 
-      {!beforePlan && !afterPlan && entry ? (
-        <>
+      {todayVisible && entry ? (
+        <CompletingShell leaving={completion.leaving[entry.id]}>
           <p className="section-title">{entry.kind === "weekend" ? entry.label : "Today’s readings"}</p>
-          <p className="tap-hint">Tap a reading to open.</p>
           <EntryReadings entry={entry} checks={checks} onToggle={onToggle} />
-        </>
+        </CompletingShell>
       ) : null}
 
-      {!beforePlan && tomorrowEntry ? (
-        <div className="tomorrow-block">
-          <p className="section-title">Tomorrow</p>
-          <p className="item-date">{tomorrowEntry.label}</p>
-          <EntryReadings entry={tomorrowEntry} checks={checks} onToggle={onToggle} />
-        </div>
+      {tomorrowVisible && tomorrowEntry ? (
+        <CompletingShell leaving={completion.leaving[tomorrowEntry.id]}>
+          <div className="tomorrow-block">
+            <p className="section-title">Tomorrow</p>
+            <p className="item-date">{tomorrowEntry.label}</p>
+            <EntryReadings entry={tomorrowEntry} checks={checks} onToggle={onToggle} />
+          </div>
+        </CompletingShell>
       ) : null}
 
-      {readAheadEntries.map((item) => (
-        <div className="tomorrow-block" key={item.id}>
-          <p className="section-title">{item.kind === "weekend" ? "Weekend" : item.label}</p>
-          <EntryReadings entry={item} checks={checks} onToggle={onToggle} />
-        </div>
+      {visibleReadAhead.map((item) => (
+        <CompletingShell key={item.id} leaving={completion.leaving[item.id]}>
+          <div className="tomorrow-block">
+            <p className="section-title">{item.kind === "weekend" ? "Weekend" : item.label}</p>
+            <EntryReadings entry={item} checks={checks} onToggle={onToggle} />
+          </div>
+        </CompletingShell>
       ))}
+
+      {nothingLeft ? <p className="caught-up">You’re caught up for today</p> : null}
 
       {readAheadReady && nextReadAhead ? (
         <button
@@ -654,6 +722,16 @@ function TodayView({
         >
           {readAheadPrompt(nextReadAhead)}
         </button>
+      ) : null}
+
+      {completion.toast ? (
+        <div className="complete-toast" role="status">
+          <span aria-hidden="true">✓</span>
+          <span>{completion.toast.label}</span>
+          <button type="button" className="complete-toast-undo" onClick={() => { undoComplete().catch(() => undefined); }}>
+            Undo
+          </button>
+        </div>
       ) : null}
     </>
   );
@@ -764,17 +842,24 @@ function prefersReducedMotion(): boolean {
   }
 }
 
-function CatchUpSection({
-  entries,
-  checks,
-  onToggle,
+function CompletingShell({
+  leaving,
+  children,
 }: {
-  entries: PlanEntry[];
-  checks: Checks;
-  onToggle: (entryId: string, track: Track) => void;
+  leaving?: "hold" | "collapse";
+  children: ReactNode;
 }) {
+  return (
+    <div className={`catch-entry-shell${leaving === "collapse" ? " leaving" : ""}`}>
+      <div className="catch-entry-inner">{children}</div>
+    </div>
+  );
+}
+
+function useDayCompletion(checks: Checks, entries: PlanEntry[]) {
   const [leaving, setLeaving] = useState<Record<string, "hold" | "collapse">>({});
-  const [toast, setToast] = useState("");
+  const [toast, setToast] = useState<{ entryId: string; label: string } | null>(null);
+  const [, setTick] = useState(0);
   const timers = useRef<Record<string, number[]>>({});
   const toastTimer = useRef<number | null>(null);
   const seenIncomplete = useRef<Set<string>>(new Set());
@@ -783,6 +868,12 @@ function CatchUpSection({
   function clearEntryTimers(entryId: string) {
     for (const timer of timers.current[entryId] ?? []) window.clearTimeout(timer);
     delete timers.current[entryId];
+  }
+
+  function clearToast() {
+    if (toastTimer.current) window.clearTimeout(toastTimer.current);
+    toastTimer.current = null;
+    setToast(null);
   }
 
   useEffect(() => {
@@ -802,7 +893,7 @@ function CatchUpSection({
       if (!complete) {
         dismissed.current.delete(entry.id);
         seenIncomplete.current.add(entry.id);
-        if (leaving[entry.id]) {
+        if (leaving[entry.id] || timers.current[entry.id]) {
           clearEntryTimers(entry.id);
           setLeaving((current) => {
             const next = { ...current };
@@ -828,11 +919,12 @@ function CatchUpSection({
           return next;
         });
         clearEntryTimers(entry.id);
+        setTick((value) => value + 1);
       };
       const holdTimer = window.setTimeout(() => {
-        setToast(dayCompleteLabel(entry));
+        setToast({ entryId: entry.id, label: dayCompleteLabel(entry) });
         if (toastTimer.current) window.clearTimeout(toastTimer.current);
-        toastTimer.current = window.setTimeout(() => setToast(""), 2000);
+        toastTimer.current = window.setTimeout(() => setToast(null), 5000);
         if (reduced) {
           finishRemoval();
           return;
@@ -846,36 +938,42 @@ function CatchUpSection({
     }
   }, [checks, entries, leaving]);
 
-  const visible = entries.filter((entry) => {
+  function isVisible(entry: PlanEntry) {
     const state = checks[entry.id] ?? emptyChecks();
     if (dismissed.current.has(entry.id) && state.ot && state.nt) return false;
     return !state.ot || !state.nt || Boolean(leaving[entry.id]);
-  });
+  }
 
-  if (visible.length === 0 && !toast) return null;
+  return { leaving, toast, clearToast, isVisible };
+}
+
+function CatchUpSection({
+  entries,
+  checks,
+  leaving,
+  isVisible,
+  onToggle,
+}: {
+  entries: PlanEntry[];
+  checks: Checks;
+  leaving: Record<string, "hold" | "collapse">;
+  isVisible: (entry: PlanEntry) => boolean;
+  onToggle: (entryId: string, track: Track) => void;
+}) {
+  const visible = entries.filter(isVisible);
+  if (visible.length === 0) return null;
 
   return (
     <>
-      {visible.length > 0 ? <p className="section-title">Catch up</p> : null}
+      <p className="section-title">Catch up</p>
       {visible.map((entry) => (
-        <div
-          className={`catch-entry-shell${leaving[entry.id] === "collapse" ? " leaving" : ""}`}
-          key={entry.id}
-        >
-          <div className="catch-entry-inner">
-            <div className="catch-entry">
-              <p className="item-date">{entry.label}</p>
-              <EntryReadings entry={entry} checks={checks} onToggle={onToggle} />
-            </div>
+        <CompletingShell key={entry.id} leaving={leaving[entry.id]}>
+          <div className="catch-entry">
+            <p className="item-date">{entry.label}</p>
+            <EntryReadings entry={entry} checks={checks} onToggle={onToggle} />
           </div>
-        </div>
+        </CompletingShell>
       ))}
-      {toast ? (
-        <div className="complete-toast" role="status">
-          <span aria-hidden="true">✓</span>
-          {toast}
-        </div>
-      ) : null}
     </>
   );
 }
@@ -989,7 +1087,7 @@ function BookColumn({
             key={book.id}
             style={{ ["--fill" as string]: `${percent}%` }}
           >
-            <span className="book-name">{book.short}</span>
+            <span className={`book-name${isLongBookLabel(book.label) ? " long" : ""}`}>{book.label}</span>
             <span className="book-count">
               {book.complete ? "✓ " : ""}
               {book.read}/{book.total}

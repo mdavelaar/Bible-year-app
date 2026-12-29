@@ -113,18 +113,17 @@ export function SettingsSheet({
         <DailyReminder reading={reading} onPrefsChange={onPrefsChange} />
 
         <section className="settings-block">
-          <p className="section-title settings-label">Reading in the ESV app</p>
-          <p className="help reminder-help">
-            Readings open in the free ESV Bible app if it’s installed, or on esv.org if it isn’t.
-          </p>
           <a
             className="settings-action-btn esv-app-link"
             href="https://apps.apple.com/us/app/esv-bible/id361797273"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Get the ESV app
+            Get the ESV App
           </a>
+          <p className="help reminder-help">
+            Readings open in the ESV app if it’s installed, or on ESV.org if not.
+          </p>
         </section>
 
         <section className="settings-block">
