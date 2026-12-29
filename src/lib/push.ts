@@ -14,6 +14,28 @@ export type NextReadingSync = {
   complete: boolean;
 };
 
+export type PushSyncResult = {
+  retryAfterMs: number | null;
+};
+
+type SubscriptionSyncBody = {
+  endpoint: string;
+  keys: { p256dh: string; auth: string };
+  hour: number;
+  minute: number;
+  timezone: string;
+  nextReading?: string;
+  complete: boolean;
+};
+
+const SYNC_BACKOFF_START_MS = 2_000;
+const SYNC_BACKOFF_MAX_MS = 60_000;
+
+let syncFailures = 0;
+let nextRetryAt = 0;
+let lastFailedFingerprint = "";
+let syncQueue: Promise<unknown> = Promise.resolve();
+
 export function pushWorkerUrl(): string {
   return (process.env.NEXT_PUBLIC_PUSH_WORKER_URL ?? "").trim().replace(/\/+$/, "");
 }
@@ -176,6 +198,7 @@ export async function subscribeToPush(
     },
     options?.attempts ?? 1,
   );
+  resetSyncBackoff();
 }
 
 function reminderErrorMessage(error: unknown): string {
@@ -186,7 +209,7 @@ function reminderErrorMessage(error: unknown): string {
   return message;
 }
 
-async function postSubscription(body: Record<string, unknown>, attempts = 3): Promise<void> {
+async function postSubscription(body: SubscriptionSyncBody, attempts = 3): Promise<void> {
   let lastError: unknown;
   for (let attempt = 0; attempt < attempts; attempt += 1) {
     try {
@@ -210,21 +233,50 @@ async function postSubscription(body: Record<string, unknown>, attempts = 3): Pr
   throw new Error(reminderErrorMessage(lastError));
 }
 
-function syncFingerprint(body: Record<string, unknown>): string {
-  return JSON.stringify(body);
+export function reminderSyncFingerprint(body: SubscriptionSyncBody): string {
+  return JSON.stringify({
+    endpoint: body.endpoint,
+    p256dh: body.keys.p256dh,
+    auth: body.keys.auth,
+    hour: body.hour,
+    minute: body.minute,
+    timezone: body.timezone,
+    nextReading: body.complete ? "" : (body.nextReading ?? ""),
+    complete: Boolean(body.complete),
+  });
 }
 
-function rememberSynced(body: Record<string, unknown>): void {
+export function nextReminderSyncBackoffMs(failures: number): number {
+  if (failures <= 0) return 0;
+  return Math.min(SYNC_BACKOFF_MAX_MS, SYNC_BACKOFF_START_MS * 2 ** (failures - 1));
+}
+
+function resetSyncBackoff(): void {
+  syncFailures = 0;
+  nextRetryAt = 0;
+  lastFailedFingerprint = "";
+}
+
+function noteSyncFailure(fingerprint: string): number {
+  if (fingerprint !== lastFailedFingerprint) syncFailures = 0;
+  lastFailedFingerprint = fingerprint;
+  syncFailures += 1;
+  const wait = nextReminderSyncBackoffMs(syncFailures);
+  nextRetryAt = Date.now() + wait;
+  return wait;
+}
+
+function rememberSynced(body: SubscriptionSyncBody): void {
   try {
-    localStorage.setItem(REMINDER_SYNCED_KEY, syncFingerprint(body));
+    localStorage.setItem(REMINDER_SYNCED_KEY, reminderSyncFingerprint(body));
   } catch {
     // Best-effort; a later sync can still write.
   }
 }
 
-function alreadySynced(body: Record<string, unknown>): boolean {
+function alreadySynced(body: SubscriptionSyncBody): boolean {
   try {
-    return localStorage.getItem(REMINDER_SYNCED_KEY) === syncFingerprint(body);
+    return localStorage.getItem(REMINDER_SYNCED_KEY) === reminderSyncFingerprint(body);
   } catch {
     return false;
   }
@@ -247,32 +299,35 @@ export function reminderSyncPending(): boolean {
   }
 }
 
-export async function syncPushSubscription(
+async function syncPushSubscriptionNow(
   prefs: ReminderPrefs,
   reading: NextReadingSync,
-): Promise<void> {
+): Promise<PushSyncResult> {
   if (!prefs.enabled || !pushConfigured()) {
     markSyncPending(false);
-    return;
+    resetSyncBackoff();
+    return { retryAfterMs: null };
   }
   if (typeof navigator !== "undefined" && navigator.onLine === false) {
     markSyncPending(true);
-    return;
+    return { retryAfterMs: noteSyncFailure("offline") };
   }
 
+  let fingerprint = "sync-failed";
   try {
     const subscription = await currentPushSubscription();
     if (!subscription) {
       markSyncPending(false);
-      return;
+      resetSyncBackoff();
+      return { retryAfterMs: null };
     }
     const json = subscription.toJSON();
     if (!json.endpoint || !json.keys?.p256dh || !json.keys?.auth) {
       markSyncPending(true);
-      return;
+      return { retryAfterMs: noteSyncFailure("incomplete-subscription") };
     }
 
-    const body = {
+    const body: SubscriptionSyncBody = {
       endpoint: json.endpoint,
       keys: { p256dh: json.keys.p256dh, auth: json.keys.auth },
       hour: prefs.hour,
@@ -281,14 +336,34 @@ export async function syncPushSubscription(
       nextReading: reading.complete ? "" : reading.nextReading,
       complete: reading.complete,
     };
+    fingerprint = reminderSyncFingerprint(body);
     if (alreadySynced(body) && !reminderSyncPending()) {
-      return;
+      resetSyncBackoff();
+      return { retryAfterMs: null };
     }
-    await postSubscription(body);
+    if (fingerprint === lastFailedFingerprint && Date.now() < nextRetryAt) {
+      return { retryAfterMs: Math.max(0, nextRetryAt - Date.now()) };
+    }
+    await postSubscription(body, 1);
     markSyncPending(false);
+    resetSyncBackoff();
+    return { retryAfterMs: null };
   } catch {
     markSyncPending(true);
+    return { retryAfterMs: noteSyncFailure(fingerprint) };
   }
+}
+
+export function syncPushSubscription(
+  prefs: ReminderPrefs,
+  reading: NextReadingSync,
+): Promise<PushSyncResult> {
+  const run = syncQueue.then(() => syncPushSubscriptionNow(prefs, reading));
+  syncQueue = run.then(
+    () => undefined,
+    () => undefined,
+  );
+  return run;
 }
 
 export async function unsubscribeFromPush(): Promise<void> {

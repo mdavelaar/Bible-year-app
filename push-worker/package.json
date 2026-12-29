@@ -7,7 +7,7 @@
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "typecheck": "tsc --noEmit",
-    "test": "tsx scripts/test-webpush.ts",
+    "test": "tsx scripts/test-webpush.ts && tsx scripts/test-subscription-record.ts",
     "generate-vapid": "node scripts/generate-vapid.mjs"
   },
   "devDependencies": {
