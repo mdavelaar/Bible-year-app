@@ -1,5 +1,9 @@
 import readingsFile from "./readings-2027.json";
-import { sendWebPush, type PushSubscriptionKeys, type VapidKeys } from "./webpush";
+import {
+  subscriptionRecordChanged,
+  type StoredSubscription,
+} from "./subscription-record";
+import { sendWebPush, type VapidKeys } from "./webpush";
 
 type ReminderReading = {
   title: string;
@@ -11,17 +15,6 @@ type ReminderReading = {
 type ReadingsFile = {
   year: number;
   readings: Record<string, ReminderReading>;
-};
-
-type StoredSubscription = {
-  endpoint: string;
-  keys: PushSubscriptionKeys;
-  hour: number;
-  minute: number;
-  timezone: string;
-  lastSentDate?: string;
-  nextReading?: string;
-  complete?: boolean;
 };
 
 type SubscribeBody = {
@@ -268,16 +261,17 @@ export default {
         const nextReading =
           parsed.nextReading !== undefined ? parsed.nextReading : previous?.nextReading;
         const complete = parsed.complete === true || (parsed.nextReading === undefined && previous?.complete === true);
-        const record = JSON.stringify({
+        const stored: StoredSubscription = {
           ...parsed,
           lastSentDate,
           nextReading: complete ? "" : nextReading,
           complete: Boolean(complete),
-        });
+        };
         // Free KV plans have a low daily write cap. Skip no-op writes so reminder
-        // syncs do not exhaust that quota and crash the Worker.
-        if (existingRaw !== record) {
-          await env.SUBSCRIPTIONS.put(key, record);
+        // syncs do not exhaust that quota. Compare fields rather than raw JSON so
+        // older records with a different key order still skip unchanged updates.
+        if (subscriptionRecordChanged(existingRaw, stored)) {
+          await env.SUBSCRIPTIONS.put(key, JSON.stringify(stored));
         }
         return json({ ok: true });
       } catch {
@@ -296,7 +290,9 @@ export default {
         if (typeof body.endpoint !== "string" || !body.endpoint) {
           return json({ error: "endpoint is required." }, 400);
         }
-        await env.SUBSCRIPTIONS.delete(await subscriptionKey(body.endpoint));
+        const key = await subscriptionKey(body.endpoint);
+        const existing = await env.SUBSCRIPTIONS.get(key);
+        if (existing) await env.SUBSCRIPTIONS.delete(key);
         return json({ ok: true });
       } catch {
         return json({ error: "The reminder could not be removed." }, 503);

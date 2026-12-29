@@ -9,7 +9,7 @@
     "start": "next start",
     "lint": "eslint",
     "validate": "tsx scripts/validate-plan.ts",
-    "test": "tsx scripts/validate-plan.ts"
+    "test": "tsx scripts/validate-plan.ts && tsx scripts/test-reminder-sync.ts"
   },
   "dependencies": {
     "next": "15.5.9",

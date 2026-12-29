@@ -67,6 +67,16 @@ function readDismissed(): { behind?: string; ahead?: string } {
   }
 }
 
+function sameReminderPrefs(left: ReminderPrefs | null, right: ReminderPrefs): boolean {
+  return Boolean(
+    left &&
+      left.enabled === right.enabled &&
+      left.hour === right.hour &&
+      left.minute === right.minute &&
+      left.timezone === right.timezone,
+  );
+}
+
 export function ReadingApp() {
   const [view, setView] = useState<View>("today");
   const [today, setToday] = useState(() => localISODate());
@@ -83,6 +93,7 @@ export function ReadingApp() {
   const scheduleRef = useRef<ScheduleState>(defaultSchedule());
   const reminderPrefsRef = useRef<ReminderPrefs | null>(null);
   const syncTimer = useRef<number | null>(null);
+  const retryTimer = useRef<number | null>(null);
 
   const entries = useMemo(() => scheduleEntries(PLAN_ENTRIES, schedule), [schedule]);
   const bounds = useMemo(() => planBounds(entries), [entries]);
@@ -94,6 +105,17 @@ export function ReadingApp() {
     await saveProgress({ checks: nextChecks, schedule: nextSchedule });
   }, []);
 
+  const applyReminderPrefs = useCallback((prefs: ReminderPrefs) => {
+    const timezone = detectedTimeZone();
+    const nextPrefs = prefs.timezone === timezone ? prefs : { ...prefs, timezone };
+    const previous = reminderPrefsRef.current;
+    reminderPrefsRef.current = nextPrefs;
+    if (sameReminderPrefs(previous, nextPrefs)) return nextPrefs;
+    saveReminderPrefs(nextPrefs);
+    setReminderPrefs(nextPrefs);
+    return nextPrefs;
+  }, []);
+
   const queuePushSync = useCallback((prefs?: ReminderPrefs | null, nextUnread?: NextReadingSync) => {
     const currentPrefs = prefs ?? reminderPrefsRef.current ?? loadReminderPrefs();
     const payload = nextUnread ?? unreadPassageSummary(
@@ -102,14 +124,18 @@ export function ReadingApp() {
     );
     if (syncTimer.current) window.clearTimeout(syncTimer.current);
     syncTimer.current = window.setTimeout(() => {
-      const timezone = detectedTimeZone();
-      const nextPrefs = { ...currentPrefs, timezone };
-      reminderPrefsRef.current = nextPrefs;
-      saveReminderPrefs(nextPrefs);
-      setReminderPrefs(nextPrefs);
-      syncPushSubscription(nextPrefs, payload).catch(() => undefined);
+      const nextPrefs = applyReminderPrefs(currentPrefs);
+      syncPushSubscription(nextPrefs, payload)
+        .then((result) => {
+          if (result.retryAfterMs == null) return;
+          if (retryTimer.current) window.clearTimeout(retryTimer.current);
+          retryTimer.current = window.setTimeout(() => {
+            queuePushSync(reminderPrefsRef.current);
+          }, result.retryAfterMs);
+        })
+        .catch(() => undefined);
     }, 500);
-  }, []);
+  }, [applyReminderPrefs]);
 
   const load = useCallback(async () => {
     const loaded = await loadProgress();
@@ -137,10 +163,7 @@ export function ReadingApp() {
     const syncVisible = () => {
       refreshDate();
       load().catch(() => undefined);
-      const prefs = loadReminderPrefs();
-      prefs.timezone = detectedTimeZone();
-      saveReminderPrefs(prefs);
-      setReminderPrefs(prefs);
+      const prefs = applyReminderPrefs(loadReminderPrefs());
       queuePushSync(prefs);
     };
     const onVisible = () => {
@@ -153,11 +176,7 @@ export function ReadingApp() {
     const mapped = viewFromParam(params.get("view"));
     if (mapped) setView(mapped);
     setDismissed(readDismissed());
-    const loadedPrefs = loadReminderPrefs();
-    loadedPrefs.timezone = detectedTimeZone();
-    saveReminderPrefs(loadedPrefs);
-    reminderPrefsRef.current = loadedPrefs;
-    setReminderPrefs(loadedPrefs);
+    applyReminderPrefs(loadReminderPrefs());
     const loadedAppearance = loadAppearance();
     setAppearance(loadedAppearance);
     applyAppearance(loadedAppearance);
@@ -184,8 +203,9 @@ export function ReadingApp() {
       navigator.serviceWorker?.removeEventListener("message", onWorkerMessage);
       window.clearInterval(timer);
       if (syncTimer.current) window.clearTimeout(syncTimer.current);
+      if (retryTimer.current) window.clearTimeout(retryTimer.current);
     };
-  }, [load, queuePushSync]);
+  }, [applyReminderPrefs, load, queuePushSync]);
 
   useEffect(() => {
     reminderPrefsRef.current = reminderPrefs;
@@ -193,8 +213,20 @@ export function ReadingApp() {
 
   useEffect(() => {
     if (!ready) return;
-    queuePushSync(reminderPrefs, readingSync);
-  }, [ready, checks, schedule, readingSync, reminderPrefs, queuePushSync]);
+    queuePushSync(reminderPrefsRef.current, {
+      nextReading: readingSync.nextReading,
+      complete: readingSync.complete,
+    });
+  }, [
+    ready,
+    reminderPrefs?.enabled,
+    reminderPrefs?.hour,
+    reminderPrefs?.minute,
+    reminderPrefs?.timezone,
+    readingSync.nextReading,
+    readingSync.complete,
+    queuePushSync,
+  ]);
 
   const totals = useMemo(() => {
     let done = 0;
@@ -461,9 +493,8 @@ export function ReadingApp() {
           clearProgress().catch(() => undefined);
         }}
         onPrefsChange={(prefs) => {
-          reminderPrefsRef.current = prefs;
-          setReminderPrefs(prefs);
-          queuePushSync(prefs, readingSync);
+          const nextPrefs = applyReminderPrefs(prefs);
+          queuePushSync(nextPrefs, readingSync);
         }}
       />
     </div>
