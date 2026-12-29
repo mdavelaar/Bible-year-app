@@ -9,6 +9,7 @@ import {
   type AppearanceMode,
 } from "@/lib/appearance";
 import { formatIsoLong, formatLocalLong, formatMonthHeading, localISODate } from "@/lib/dates";
+import { bookProgress } from "@/lib/book-progress";
 import { PLAN_ENTRIES, type PlanEntry, type Track } from "@/lib/plan";
 import {
   backupPayload,
@@ -421,6 +422,7 @@ export function ReadingApp() {
           startDate={bounds.startDate}
           entry={todayEntry}
           tomorrowEntry={tomorrowEntry}
+          entries={entries}
           firstEntry={entries[0]}
           checks={checks}
           catchUp={catchUp}
@@ -520,6 +522,7 @@ function TodayView({
   startDate,
   entry,
   tomorrowEntry,
+  entries,
   firstEntry,
   checks,
   catchUp,
@@ -539,6 +542,7 @@ function TodayView({
   startDate: string;
   entry: PlanEntry | undefined;
   tomorrowEntry: PlanEntry | undefined;
+  entries: PlanEntry[];
   firstEntry: PlanEntry;
   checks: Checks;
   catchUp: PlanEntry[];
@@ -552,11 +556,28 @@ function TodayView({
   onDismissBehind: () => void;
   onDismissAhead: () => void;
 }) {
+  const [readAheadCount, setReadAheadCount] = useState(0);
+  useEffect(() => {
+    setReadAheadCount(0);
+  }, [today]);
+
+  const todayDone = Boolean(entry && (checks[entry.id]?.ot && checks[entry.id]?.nt));
+  const tomorrowDone = Boolean(tomorrowEntry && checks[tomorrowEntry.id]?.ot && checks[tomorrowEntry.id]?.nt);
+  const tomorrowIndex = tomorrowEntry ? entries.findIndex((item) => item.id === tomorrowEntry.id) : -1;
+  const readAheadEntries =
+    tomorrowIndex >= 0 ? entries.slice(tomorrowIndex + 1, tomorrowIndex + 1 + readAheadCount) : [];
+  const nextReadAhead =
+    tomorrowIndex >= 0 ? entries[tomorrowIndex + 1 + readAheadCount] : undefined;
+  const readAheadReady =
+    todayDone &&
+    tomorrowDone &&
+    readAheadEntries.every((item) => checks[item.id]?.ot && checks[item.id]?.nt);
+
   return (
     <>
       {showBehind ? (
         <section className="notice banner">
-          <p>You’re {behindDays} days behind. Want to shift your remaining readings to start fresh today, or catch up on your own?</p>
+          <p>You’re {behindDays} readings behind. Want to shift your remaining readings to start fresh today, or catch up on your own?</p>
           <div className="banner-actions">
             <button type="button" className="banner-primary" onClick={onShift}>Shift schedule</button>
             <button type="button" onClick={onDismissBehind}>I’ll catch up</button>
@@ -566,7 +587,7 @@ function TodayView({
 
       {showAhead ? (
         <section className="notice banner">
-          <p>You’re {aheadDays} days ahead. Want to move your schedule up so your next unread reading is today, or keep your buffer?</p>
+          <p>You’re {aheadDays} readings ahead. Want to move your schedule up so your next unread reading is today, or keep your buffer?</p>
           <div className="banner-actions">
             <button type="button" className="banner-primary" onClick={onShift}>Move schedule up</button>
             <button type="button" onClick={onDismissAhead}>Keep buffer</button>
@@ -605,6 +626,7 @@ function TodayView({
       {!beforePlan && !afterPlan && entry ? (
         <>
           <p className="section-title">{entry.kind === "weekend" ? entry.label : "Today’s readings"}</p>
+          <p className="tap-hint">Tap a reading to open.</p>
           <EntryReadings entry={entry} checks={checks} onToggle={onToggle} />
         </>
       ) : null}
@@ -616,8 +638,31 @@ function TodayView({
           <EntryReadings entry={tomorrowEntry} checks={checks} onToggle={onToggle} />
         </div>
       ) : null}
+
+      {readAheadEntries.map((item) => (
+        <div className="tomorrow-block" key={item.id}>
+          <p className="section-title">{item.kind === "weekend" ? "Weekend" : item.label}</p>
+          <EntryReadings entry={item} checks={checks} onToggle={onToggle} />
+        </div>
+      ))}
+
+      {readAheadReady && nextReadAhead ? (
+        <button
+          type="button"
+          className="read-ahead-btn"
+          onClick={() => setReadAheadCount((count) => count + 1)}
+        >
+          {readAheadPrompt(nextReadAhead)}
+        </button>
+      ) : null}
     </>
   );
+}
+
+function readAheadPrompt(entry: PlanEntry): string {
+  if (entry.kind === "weekend") return "Want to read ahead? See the weekend reading";
+  const weekday = new Date(`${entry.startDate}T12:00:00`).toLocaleDateString("en-US", { weekday: "long" });
+  return `Want to read ahead? See ${weekday}’s reading`;
 }
 
 function EntryReadings({
@@ -630,27 +675,28 @@ function EntryReadings({
   onToggle: (entryId: string, track: Track) => void;
 }) {
   const state = checks[entry.id] ?? emptyChecks();
+  const complete = state.ot && state.nt;
   return (
-    <>
-      <ReadingCard
+    <article className={`day-card${complete ? " done" : ""}`}>
+      <ReadingRow
         label="Old Testament"
         passage={entry.ot.label}
         query={entry.ot.query}
         done={state.ot}
         onToggle={() => onToggle(entry.id, "ot")}
       />
-      <ReadingCard
+      <ReadingRow
         label="New Testament"
         passage={entry.nt.label}
         query={entry.nt.query}
         done={state.nt}
         onToggle={() => onToggle(entry.id, "nt")}
       />
-    </>
+    </article>
   );
 }
 
-function ReadingCard({
+function ReadingRow({
   label,
   passage,
   query,
@@ -664,7 +710,7 @@ function ReadingCard({
   onToggle: () => void;
 }) {
   return (
-    <article className={`reading-card${done ? " done" : ""}`}>
+    <div className={`day-row${done ? " done" : ""}`}>
       <div>
         <p className="track-label">{label}</p>
         <a
@@ -673,7 +719,8 @@ function ReadingCard({
           target="_blank"
           rel="noopener noreferrer"
         >
-          {passage}
+          <span>{passage}</span>
+          <ChevronIcon />
         </a>
       </div>
       <button
@@ -685,7 +732,22 @@ function ReadingCard({
       >
         {done ? "✓" : ""}
       </button>
-    </article>
+    </div>
+  );
+}
+
+function ChevronIcon() {
+  return (
+    <svg className="passage-chevron" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+      <path
+        d="M6 3.5 10.5 8 6 12.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }
 
@@ -838,9 +900,24 @@ function ProgressView({
   onToggle: (entryId: string, track: Track) => void;
 }) {
   const groups = scheduledMonthGroups(entries);
+  const [mode, setMode] = useState<"books" | "overview">("books");
+  const books = bookProgress(entries, checks);
+  const otBooks = books.filter((book) => book.testament === "ot");
+  const ntBooks = books.filter((book) => book.testament === "nt");
 
   return (
     <>
+      <div className="progress-switch" role="group" aria-label="Progress view">
+        <button type="button" aria-pressed={mode === "books"} onClick={() => setMode("books")}>By Book</button>
+        <button type="button" aria-pressed={mode === "overview"} onClick={() => setMode("overview")}>Overview</button>
+      </div>
+      {mode === "books" ? (
+        <div className="book-columns">
+          <BookColumn title="Old Testament" books={otBooks} />
+          <BookColumn title="New Testament" books={ntBooks} />
+        </div>
+      ) : (
+        <>
       <section className="progress-stats">
         <p>{paceLabel}</p>
         <p>Finish date: {formatIsoLong(finishDate, true)}</p>
@@ -888,7 +965,39 @@ function ProgressView({
           </section>
         );
       })}
+        </>
+      )}
     </>
+  );
+}
+
+function BookColumn({
+  title,
+  books,
+}: {
+  title: string;
+  books: ReturnType<typeof bookProgress>;
+}) {
+  return (
+    <section className="book-column">
+      <p className="section-title">{title}</p>
+      {books.map((book) => {
+        const percent = book.total === 0 ? 0 : (book.read / book.total) * 100;
+        return (
+          <div
+            className={`book-pill${book.complete ? " complete" : ""}`}
+            key={book.id}
+            style={{ ["--fill" as string]: `${percent}%` }}
+          >
+            <span className="book-name">{book.short}</span>
+            <span className="book-count">
+              {book.complete ? "✓ " : ""}
+              {book.read}/{book.total}
+            </span>
+          </div>
+        );
+      })}
+    </section>
   );
 }
 
