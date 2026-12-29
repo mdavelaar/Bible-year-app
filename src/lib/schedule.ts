@@ -251,7 +251,7 @@ export function paceStatus(entries: PlanEntry[], checks: ChecksLike, today: stri
     return {
       kind: "behind",
       days,
-      label: days === 1 ? "1 day behind" : `${days} days behind`,
+      label: days === 1 ? "1 reading behind" : `${days} readings behind`,
     };
   }
 
@@ -264,7 +264,7 @@ export function paceStatus(entries: PlanEntry[], checks: ChecksLike, today: stri
     return {
       kind: "behind",
       days: delta,
-      label: delta === 1 ? "1 day behind" : `${delta} days behind`,
+      label: delta === 1 ? "1 reading behind" : `${delta} readings behind`,
     };
   }
   if (delta < 0) {
@@ -272,7 +272,7 @@ export function paceStatus(entries: PlanEntry[], checks: ChecksLike, today: stri
     return {
       kind: "ahead",
       days,
-      label: days === 1 ? "1 day ahead" : `${days} days ahead`,
+      label: days === 1 ? "1 reading ahead" : `${days} readings ahead`,
     };
   }
   return { kind: "on-track", days: 0, label: "On track" };
